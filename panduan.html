@@ -2,209 +2,180 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panduan Sewa · Phantom Gen 3 AI Agent</title>
-<meta name="description" content="Penjelasan cara kerja Phantom Gen 3 AI Agent dan langkah lengkap untuk mulai memakainya di akun Vantage STP Anda.">
+<meta name="description" content="Penjelasan cara kerja Phantom Gen 3 AI Agent dan langkah lengkap mulai memakainya di akun Vantage STP Anda.">
 <meta name="theme-color" content="#060908">
 <meta property="og:title" content="Panduan Sewa · Phantom Gen 3 AI Agent">
-<meta property="og:description" content="Apa itu Phantom Gen 3, cara kerjanya, dan langkah mulai memakainya.">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:description" content="Penjelasan cara kerja Phantom Gen 3 AI Agent dan langkah lengkap mulai memakainya di akun Vantage STP Anda.">
 <meta property="og:image" content="https://phantomgen3.com/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#060908;color:#EEF2F0;font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#34D399}
-a:focus-visible,summary:focus-visible{outline:2px solid #34D399;outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid #161F1B;position:sticky;top:0;background:rgba(6,9,8,.9);backdrop-filter:blur(8px);z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;color:#EEF2F0;text-decoration:none;font:600 16px 'Space Grotesk',sans-serif}
-.brand small{font:500 11px 'JetBrains Mono',monospace;color:#9BA7A1;letter-spacing:1px}
-.hbtn{border:1px solid #34453D;color:#EEF2F0;text-decoration:none;border-radius:10px;padding:8px 12px;font-size:13px;white-space:nowrap}
-.kick{font:500 12px 'JetBrains Mono',monospace;color:#34D399;letter-spacing:1.5px;margin:0 0 8px}
-h1{font:600 clamp(28px,6vw,40px)/1.15 'Space Grotesk',sans-serif;margin:0 0 12px}
-h2{font:600 clamp(21px,4.5vw,26px)/1.25 'Space Grotesk',sans-serif;margin:0 0 10px}
-h3{font:600 17px/1.35 Inter,sans-serif;margin:0 0 4px}
-p{margin:0 0 12px;color:#CAD2CE}
-.lead{font-size:17px;color:#B3BEB9}
-section{padding:36px 0;border-bottom:1px solid #161F1B}
-.note{background:#141B18;border:1px solid #1F5C41;color:#D3DBD7;border-radius:12px;padding:12px 14px;font-size:14px;margin:16px 0 0}
-.ok{background:#13291F;border:1px solid #1F4A36;color:#BDEFD4;border-radius:12px;padding:12px 14px;font-size:14px;margin:16px 0 0}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.toc a{font-size:13px;text-decoration:none;color:#CAD2CE;border:1px solid #34453D;border-radius:999px;padding:6px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.card{background:#0E1412;border:1px solid #1E2A25;border-radius:12px;padding:14px}
-.card p{font-size:14px;margin:0;color:#9BA7A1}
-.card h3{font-size:15px}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px;font:500 12px 'JetBrains Mono',monospace}
-.flow span{background:#0E1412;border:1px solid #1E2A25;border-radius:8px;padding:6px 9px;color:#CAD2CE}
-.flow i{color:#34D399;font-style:normal}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
-td{padding:9px 0;border-bottom:1px solid #161F1B;vertical-align:top;color:#CAD2CE}
-td:first-child{color:#9BA7A1;width:42%;padding-right:12px}
-ol.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:s}
-ol.steps>li{background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:16px 16px 14px 60px;position:relative;counter-increment:s}
-ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:15px;width:30px;height:30px;border-radius:50%;background:#34D399;color:#02140B;font:600 15px/30px 'Space Grotesk',sans-serif;text-align:center}
-ol.steps p,ol.steps li li{font-size:14.5px;color:#B3BEB9}
-ol.steps ul{margin:6px 0 8px;padding-left:18px}
-ol.steps li li{margin:3px 0}
-.tag{display:inline-block;font:500 11px 'JetBrains Mono',monospace;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-.tag.soon{background:#141B18;color:#D3DBD7}
-.tag.you{background:#16302A;color:#6FDCA6}
-.tag.adm{background:#15201B;color:#C3CCC8}
-code{font:500 13px 'JetBrains Mono',monospace;background:#0A0F0D;border:1px solid #1E2A25;border-radius:6px;padding:1px 6px;color:#34D399}
-details{background:#0E1412;border:1px solid #1E2A25;border-radius:12px;padding:2px 14px;margin-top:8px}
-summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:500}
-details p{font-size:14.5px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none}
-.btn.pri{background:#34D399;color:#02140B}
-.btn.sec{border:1px solid #34453D;color:#EEF2F0;font-weight:500}
-footer{padding:28px 0 40px;font-size:12.5px;color:#76827C}
-footer p{color:#76827C;font-size:12.5px}
-@media (max-width:520px){
-  body{font-size:15px}
-  .grid{grid-template-columns:1fr}
-  ol.steps>li{padding:14px 14px 12px 52px}
-  ol.steps>li::before{left:12px;top:13px;width:28px;height:28px;line-height:28px;font-size:14px}
-  .hbtn{display:none}
-}
-
-h1{background:linear-gradient(180deg,#F5F8F6 0%,#B9C3BF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-body{background-image:radial-gradient(900px 420px at 15% -80px,rgba(52,211,153,.07),transparent 70%);background-repeat:no-repeat}
-::selection{background:rgba(52,211,153,.3)}
+body{margin:0;font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif;color:#0B2E22;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#0B6B47}a:hover{color:#064A31}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.bar{background:#0A3B2A;color:#fff;text-align:center;padding:11px 16px;font-size:15px;font-weight:600}
+.bar a{color:#5EF0B0}
+header.top{background:#fff;border-bottom:1px solid #E3ECE8;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#0A3B2A}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.brand b{font-size:22px;font-weight:800;letter-spacing:.22em}
+.brand small{font-size:13px;font-weight:700;letter-spacing:.18em;color:#6B7F77}
+.top-cta{display:flex;align-items:center;gap:22px}
+.top-cta .admin{font-size:14px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:#0A3B2A}
+.btn-dark{background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.1em;padding:10px 18px;border-radius:8px}
+nav.menu{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:14px;font-weight:700;letter-spacing:.14em}
+nav.menu a{text-decoration:none;color:#0A3B2A}
+nav.menu a.on{color:#0B8A5A;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;padding:15px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.pill.go{background:#1FDB8F;color:#03140C!important}.pill.go:hover{background:#3BE7A1}
+.pill.ghost{border-color:#fff;color:#fff!important}
+.pill.line{border-color:#0A3B2A;color:#0A3B2A!important;font-size:17px;padding:12px 26px;font-weight:600}
+.dark{background:#050B08;color:#fff}
+.deep{background:#0A3B2A;color:#fff}
+.mint{background:#EEF7F3}.cream{background:#F4F7F2}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;color:#5EF0B0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;color:#0B8A5A}
+.h2{font-size:40px;font-weight:700;line-height:1.15;color:#0A3B2A}
+.muted{color:#3F5A4F}
+.wave{display:block;width:100%;height:100px}
+.grid{display:grid;gap:22px}
+.card{background:#fff;border-radius:20px}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+footer.foot{background:#0A3B2A;color:#CFE3DA;padding:48px 0 32px}
+footer.foot .links{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
+footer.foot a{color:#fff}
+.float{position:fixed;left:16px;bottom:16px;z-index:30;background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (max-width:760px){header.top{position:static}.brand b{font-size:17px;letter-spacing:.14em}.brand small{display:none}.brand img{width:38px;height:38px}.btn-dark{font-size:12px;padding:9px 12px}.wrap{padding:0 20px}.hide-sm{display:none!important}.h2{font-size:30px}nav.menu{gap:8px 18px;font-size:12px}.pill{font-size:16px;padding:13px 22px}.wave{height:60px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="/" aria-label="Phantom Gen 3, halaman utama">
-    <img src="/emblem.jpg" width="34" height="34" alt="" style="border-radius:50%;display:block;box-shadow:0 0 0 1px #1E2A25,0 0 14px rgba(52,211,153,.18)">
-    <span>Phantom Gen 3 <small>PANDUAN</small></span>
-  </a>
-  <a class="hbtn" href="/audit">📊 Lihat audit live</a>
+<div class="bar">Beta gratis 1 bulan untuk akun lewat link partner · 10 slot · <a href="https://t.me/phantomgen3">Ambil slot</a></div>
+<header class="top"><div class="wrap">
+<div class="top-row">
+<a class="brand" href="/"><img src="/emblem.jpg" alt="Logo Phantom Gen 3"><b>PHANTOM</b><small>GEN 3</small></a>
+<div class="top-cta"><a class="admin hide-sm" href="https://t.me/phantomgen3_Admin">CHAT ADMIN</a><a class="btn-dark" href="https://t.me/phantomgen3">GABUNG BETA</a></div>
+</div>
+<nav class="menu" aria-label="Menu utama">
+<a href="/">BERANDA</a><a href="/audit">HASIL LIVE</a><a href="/panduan" class="on" aria-current="page">PANDUAN SEWA</a><a href="/#harga">HARGA</a><a href="/#faq">FAQ</a>
+</nav>
 </div></header>
+<main>
 
-<main class="wrap">
+<section class="dark"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:56px;padding-bottom:16px">
+<div style="flex:1 1 560px;display:flex;flex-direction:column;gap:18px">
+<p class="eyebrow">PANDUAN SEWA · AI AGENT</p>
+<h1 style="font-size:clamp(38px,4.6vw,56px);line-height:1.06;font-weight:800">Cara memakai Phantom Gen 3 di akun Anda.</h1>
+<p style="font-size:19px;line-height:1.5;color:#D5E2DC;max-width:600px">Baca penjelasannya dulu, lalu ikuti langkahnya satu per satu. Beta dibuka untuk 10 slot dan pendaftaran sedang buka.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:6px"><a class="pill go" href="#langkah">Mulai dari langkah 1</a><a class="pill ghost" href="https://t.me/phantomgen3_Admin">Tanya admin dulu</a></div>
+</div>
+<div class="hide-sm" style="flex:1 1 300px;display:flex;justify-content:center"><img src="/emblem.jpg" alt="" style="width:100%;max-width:340px;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 71%);mask-image:radial-gradient(circle,#000 56%,transparent 71%)"></div>
+</div>
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c60-20 130-52 260-52 260 0 400 82 660 82s360-82 520-82v112H0z" fill="#fff"/></svg>
+</section>
+<nav aria-label="Isi panduan" style="padding:4px 0 28px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<a href="#apa" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">Apa itu</a><a href="#cara-kerja" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">Cara kerja</a><a href="#syarat" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">Syarat &amp; biaya</a><a href="#langkah" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">Langkah</a><a href="#setelah" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">Setelah aktif</a><a href="#tanya" style="text-decoration:none;color:#0A3B2A;border:1.5px solid #CFE0D8;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;background:#fff">FAQ</a></div></nav>
 
-<section style="padding-top:28px">
-  <div class="kick">PANDUAN SEWA · AI AGENT</div>
-  <h1>Cara memakai Phantom Gen 3 di akun Anda</h1>
-  <p class="lead">Baca penjelasannya dulu supaya Anda tahu persis apa yang dikerjakan AI Agent di akun Anda, lalu ikuti langkahnya satu per satu.</p>
-  <div class="note">Beta dibuka untuk <b>10 slot</b>. Pendaftaran <b>sudah dibuka</b>. Mulai dari langkah 1 di bawah, atau tanya dulu ke <a href="https://t.me/phantomgen3_Admin">@phantomgen3_Admin</a>.</div>
-  <nav class="toc" aria-label="Isi panduan">
-    <a href="#apa">Apa itu</a><a href="#cara-kerja">Cara kerja</a><a href="#syarat">Syarat & biaya</a><a href="#langkah">Langkah</a><a href="#setelah">Setelah aktif</a><a href="#tanya">FAQ</a>
-  </nav>
+<section id="apa" class="deep"><div class="wrap" style="display:flex;flex-direction:column;gap:32px;padding-top:56px;padding-bottom:24px">
+<h2 style="font-size:clamp(30px,3.4vw,40px);font-weight:700">Apa itu Phantom Gen 3?</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px">
+<div style="display:flex;gap:16px"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="16"/><path d="M22 12v10l7 5"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:22px;font-weight:600">24 jam di MT5</h3><p style="font-size:16px;line-height:1.5;color:#CFE3DA">AI Agent trading emas (XAUUSD) yang berjalan otomatis di MetaTrader 5.</p></div></div>
+<div style="display:flex;gap:16px"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="28" height="11" rx="2"/><rect x="8" y="25" width="28" height="11" rx="2"/><path d="M14 13.5h2M14 30.5h2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:22px;font-weight:600">Di VPS kami</h3><p style="font-size:16px;line-height:1.5;color:#CFE3DA">Tanpa install, tanpa sewa VPS, tanpa komputer menyala. Anda cukup menyambungkan akun MT5.</p></div></div>
+<div style="display:flex;gap:16px"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l28-12-10 30-5-12z"/></svg><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:22px;font-weight:600">Lapor ke Telegram</h3><p style="font-size:16px;line-height:1.5;color:#CFE3DA">Semua hasil masuk Telegram. Setiap trade, termasuk loss, tercatat di <a href="/audit" style="color:#5EF0B0">halaman audit live</a>.</p></div></div>
+</div></div>
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c60-20 130-52 260-52 260 0 400 82 660 82s360-82 520-82v112H0z" fill="#EEF7F3"/></svg>
 </section>
 
-<section id="apa">
-  <div class="kick">BAGIAN 1 · PENJELASAN</div>
-  <h2>Apa itu Phantom Gen 3?</h2>
-  <p>Phantom Gen 3 adalah <b>AI Agent trading emas (XAUUSD)</b> yang berjalan otomatis 24 jam di MetaTrader 5. Agent berjalan di <b>VPS kami</b>, jadi Anda <b>tidak perlu memasang apa pun</b>, tidak perlu menyewa VPS dan tidak perlu menyalakan komputer. Akun MT5 Anda yang disambungkan ke agent.</p>
-  <p>Semua hasil dilaporkan ke Telegram, dan semua trade agent tercatat terbuka di halaman <a href="/audit">audit live</a>, termasuk yang kalah.</p>
-</section>
+<section id="cara-kerja" class="mint" style="padding:24px 0 72px"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h2 class="h2">Cara kerjanya: Zone Strike</h2>
+<p class="muted" style="font-size:18px;line-height:1.5;max-width:760px">AI Agent hanya entry kalau empat syarat ini terpenuhi berurutan.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div class="card" style="border-radius:16px;padding:18px 20px;display:flex;gap:12px;align-items:center"><b style="font-size:22px;color:#0B8A5A">01</b><span style="font-size:18px;font-weight:700">Zona POI M15</span></div><div class="card" style="border-radius:16px;padding:18px 20px;display:flex;gap:12px;align-items:center"><b style="font-size:22px;color:#0B8A5A">02</b><span style="font-size:18px;font-weight:700">Sapuan likuiditas</span></div><div class="card" style="border-radius:16px;padding:18px 20px;display:flex;gap:12px;align-items:center"><b style="font-size:22px;color:#0B8A5A">03</b><span style="font-size:18px;font-weight:700">MSS M1</span></div><div class="card" style="border-radius:16px;padding:18px 20px;display:flex;gap:12px;align-items:center"><b style="font-size:22px;color:#0B8A5A">04</b><span style="font-size:18px;font-weight:700">Entry + SL</span></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding-top:12px"><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:21px;font-weight:700;color:#0A3B2A">Zona &amp; konfirmasi</h3><p class="muted" style="font-size:16px;line-height:1.55">Harga kembali ke FVG atau order block M15, menyapu likuiditas, lalu struktur M1 berbalik (MSS). Tanpa konfirmasi, tidak ada entry.</p></div><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:21px;font-weight:700;color:#0A3B2A">SL dan TP jelas</h3><p class="muted" style="font-size:16px;line-height:1.55">SL selalu di luar zona. Di 1R separuh posisi tutup dan SL pindah ke BE. Sisanya mengejar target likuiditas.</p></div><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:21px;font-weight:700;color:#0A3B2A">Filter berita &amp; makro</h3><p class="muted" style="font-size:16px;line-height:1.55">Entry ditahan di sekitar rilis berita besar. Kondisi dolar dan suku bunga AS dibaca setiap hari sebagai konteks.</p></div><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:21px;font-weight:700;color:#0A3B2A">AI Deep Reflection</h3><p class="muted" style="font-size:16px;line-height:1.55">Setelah loss beruntun, AI membedah trade hari itu dan menulis laporan. Perbaikan baru dipakai setelah lolos uji.</p></div></div>
+<p class="card" style="font-size:15px;line-height:1.5;color:#4E6A5E;border-radius:14px;padding:16px 20px">Keputusan entry datang dari aturan tetap di kode, sama persis dengan yang diuji. AI dipakai untuk analisa dan evaluasi, bukan untuk menebak arah pasar.</p>
+</div></section>
 
-<section id="cara-kerja">
-  <h2>Cara kerjanya</h2>
-  <p>Strategi aktif bernama <b>Zone Strike</b>. Agent hanya entry kalau empat syarat terpenuhi:</p>
-  <div class="flow" aria-label="Urutan syarat entry"><span>Zona M15</span><i>→</i><span>Sapuan likuiditas</span><i>→</i><span>MSS M1</span><i>→</i><span>Entry + SL</span></div>
-  <div class="grid">
-    <div class="card"><h3>Zona & konfirmasi</h3><p>Harga kembali ke zona FVG atau order block M15, menyapu likuiditas, lalu struktur M1 berbalik (MSS). Tanpa konfirmasi, tidak ada entry.</p></div>
-    <div class="card"><h3>SL dan TP jelas</h3><p>SL selalu terpasang di luar zona. Di 1R, separuh posisi ditutup dan SL pindah ke BE. Sisanya menuju target likuiditas.</p></div>
-    <div class="card"><h3>Filter berita & makro</h3><p>Entry ditahan di sekitar rilis berita besar. Kondisi dolar dan suku bunga AS dibaca setiap hari sebagai konteks.</p></div>
-    <div class="card"><h3>AI Deep Reflection</h3><p>Saat rangkaian loss tercapai, AI membedah trade hari itu dan menulis laporan. Perbaikan baru dipakai setelah lolos uji.</p></div>
-  </div>
-  <div class="ok">Keputusan entry dijalankan oleh aturan tetap di kode, sama persis dengan yang diuji. AI dipakai untuk analisa dan evaluasi, bukan untuk menebak arah pasar.</div>
-</section>
+<section id="syarat" style="padding:72px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 520px;display:flex;flex-direction:column"><h2 class="h2" style="padding-bottom:20px">Syarat &amp; biaya</h2><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Broker</span><span style="flex:1 1 240px;font-size:17px">Vantage, akun STP: Cent (disarankan) atau Standard</span></div><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Pendaftaran</span><span style="flex:1 1 240px;font-size:17px">Wajib lewat link partner (IB) Phantom</span></div><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Modal disarankan</span><span style="flex:1 1 240px;font-size:17px">Cent mulai $50 (5.000 USC) · Standard mulai $1.000</span></div><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Bulan pertama</span><span style="flex:1 1 240px;font-size:17px">Gratis (beta, 10 slot)</span></div><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Bulan berikutnya</span><span style="flex:1 1 240px;font-size:17px">Rp 300.000 per bulan, berhenti kapan saja</span></div><div style="display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-top:1px solid #E3ECE8"><span style="flex:0 0 190px;font-size:15px;font-weight:700;color:#4E6A5E">Yang Anda perlukan</span><span style="flex:1 1 240px;font-size:17px">HP dengan Telegram dan aplikasi MT5 atau Vantage</span></div></div>
+<div style="flex:1 1 340px;display:flex;flex-direction:column;gap:14px">
+<div class="cream" style="border-radius:18px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">Hanya STP</h3><p class="muted" style="font-size:15px;line-height:1.5">Akun Raw ECN dan Pro ECN tidak bisa ikut.</p></div>
+<div class="cream" style="border-radius:18px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">Standard boleh, tapi…</h3><p class="muted" style="font-size:15px;line-height:1.5">Lot terkecilnya 100x Cent. Di bawah $1.000 banyak setup terlewat karena 0.01 lot sudah melebihi risiko 2% per trade, dan partial 50% di 1R tidak jalan. AI Agent tidak pernah memaksa lot di atas batas risiko. Pakai Cent untuk modal kecil.</p></div>
+<div style="background:#FBEDEA;border-radius:18px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px;color:#8A2A1F">Risiko tinggi</h3><p style="font-size:15px;line-height:1.5;color:#5A2B24">Trading CFD emas berisiko tinggi. Modal bisa turun walau AI Agent mengikuti aturannya. Pakai hanya dana yang siap Anda risikokan.</p></div>
+</div></div></section>
 
-<section id="syarat">
-  <h2>Syarat & biaya</h2>
-  <table>
-    <tr><td>Broker</td><td>Vantage, akun jenis <b>STP</b>: <b>Cent</b> (disarankan) atau <b>Standard</b></td></tr>
-    <tr><td>Pendaftaran</td><td>Wajib lewat link partner (IB) Phantom</td></tr>
-    <tr><td>Modal disarankan</td><td>Cent: mulai $50 (5.000 USC)<br>Standard: mulai $1.000</td></tr>
-    <tr><td>Bulan pertama</td><td><b>Gratis</b> (beta, 10 slot)</td></tr>
-    <tr><td>Bulan berikutnya</td><td>Rp 300.000 per bulan, berhenti kapan saja</td></tr>
-    <tr><td>Yang Anda perlukan</td><td>HP dengan Telegram dan aplikasi MT5 atau Vantage</td></tr>
-  </table>
-  <div class="note"><b>Wajib akun STP.</b> Akun Raw ECN dan Pro ECN tidak bisa ikut program.<br><b>Akun Standard (USD) boleh, tapi perhatikan modalnya.</b> Lot terkecil di akun Standard 100 kali lebih besar dari akun Cent. Dengan modal di bawah $1.000, banyak setup akan dilewati karena lot 0.01 saja sudah melebihi batas risiko 2% per trade, dan partial 50% di 1R tidak bisa berjalan. Agent tidak pernah memaksa lot di atas batas risiko. Untuk modal kecil, pakai akun Cent.</div>
-  <div class="note">Trading CFD emas berisiko tinggi. Modal bisa berkurang, termasuk saat agent bekerja sesuai aturan. Gunakan dana yang siap Anda tanggung risikonya.</div>
-</section>
+<section id="langkah" class="mint" style="padding:72px 0"><div class="wrap" style="max-width:960px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;text-align:center"><h2 class="h2">Mulai dalam 7 langkah</h2><p style="font-size:17px;color:#4E6A5E">ANDA = dikerjakan Anda · ADMIN = dikerjakan tim Phantom</p></div>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px">
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">1</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Daftar Vantage lewat link partner</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Daftar dengan email lewat link Phantom. Akun yang tidak lewat link ini tidak bisa ikut. Daftar dari aplikasi Vantage? Isi kode undangan <b>C9s0d2ST</b>. Sudah punya akun Vantage? Tanya admin dulu sebelum daftar ulang.</p><a class="pill go" href="https://www.vtg-mkt-apac.com/id/open-live-account/?affid=MzYwMTY1NDI=&amp;invitecode=C9s0d2ST" target="_blank" rel="noopener" style="align-self:flex-start;font-size:16px;padding:12px 22px">Daftar Vantage lewat link Phantom</a></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">2</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Verifikasi identitas</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Selesaikan KYC di aplikasi atau portal Vantage: foto KTP dan selfie. Biasanya beres dalam beberapa jam.</p></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">3</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Buka akun live MT5 STP</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Platform MT5. Pilih STP Cent (USC, disarankan) atau Standard STP (USD, mulai $1.000). Jangan pilih Raw ECN atau Pro ECN. Simpan nomor akun MT5 dan nama server dari email Vantage.</p></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">4</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Deposit</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Lewat portal Vantage. Cent mulai $50, tampil sebagai 5.000 USC. Standard mulai $1.000.</p></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">5</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Kirim bukti ke admin</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Chat <a href="https://t.me/phantomgen3_Admin">@phantomgen3_Admin</a>: screenshot nomor MT5 dan jenis akun, plus bukti deposit. Jangan pernah kirim password di sini.</p></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">6</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Verifikasi &amp; aktivasi</h3><span style="background:#0A3B2A;color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ADMIN</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Admin mencocokkan nomor akun di portal partner Vantage, lalu mengirim link ke bot @PhantomGen3_bot. Buka, tekan “🔐 Isi / ganti password MT5”, lalu isi password trading MT5.</p><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:#3F5A4F"><li>Password dienkripsi di HP Anda sebelum dikirim. Telegram, website dan admin hanya melihat teks acak; hanya server Phantom yang bisa membukanya.</li><li>Jangan pernah kirim password lewat chat. Admin tidak pernah memintanya.</li><li>Hanya password MT5 yang diminta, tidak pernah email atau password portal Vantage.</li><li>Setelah password masuk, admin mengaktifkan AI Agent.</li></ul></div></li>
+<li style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:0 0 52px;height:52px;border-radius:50%;background:#0A3B2A;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center">7</div>
+<div class="card" style="flex:1;min-width:0;border-radius:18px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h3 style="font-size:21px;font-weight:700">Pantau di Telegram</h3><span style="background:#DDF6EA;color:#0B6B47;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px">ANDA</span></div>
+<p class="muted" style="font-size:16px;line-height:1.55">Setiap entry dan close dapat kartu lengkap dengan alasan, SL dan TP. AI Agent jalan 24 jam.</p></div></li>
+</ol></div></section>
 
-<section id="langkah">
-  <div class="kick">BAGIAN 2 · LANGKAH-LANGKAH</div>
-  <h2>Mulai dalam 7 langkah</h2>
-  <p>Label <span class="tag you">ANDA</span> berarti langkah yang Anda kerjakan, <span class="tag adm">ADMIN</span> dikerjakan tim kami.</p>
-  <ol class="steps">
-    <li>
-      <h3>Daftar Vantage lewat link partner <span class="tag you">ANDA</span></h3>
-      <p>Buka link partner Phantom di bawah, lalu daftar dengan email Anda. Akun yang tidak didaftarkan lewat link ini tidak bisa ikut program.</p>
-      <div class="cta" style="margin:10px 0 14px"><a class="btn pri" href="https://www.vtg-mkt-apac.com/id/open-live-account/?affid=MzYwMTY1NDI=&amp;invitecode=C9s0d2ST" target="_blank" rel="noopener">🚀 Daftar Vantage lewat link Phantom</a></div>
-      <p>Mendaftar langsung di aplikasi Vantage? Masukkan <b>kode undangan <code>C9s0d2ST</code></b> saat diminta, supaya akun Anda tetap tercatat di program Phantom.</p>
-      <p>Sudah punya akun Vantage? Tanyakan dulu ke admin sebelum mendaftar ulang.</p>
-    </li>
-    <li>
-      <h3>Verifikasi identitas <span class="tag you">ANDA</span></h3>
-      <p>Lengkapi verifikasi (KYC) di aplikasi atau portal Vantage: foto KTP dan swafoto. Biasanya selesai dalam hitungan jam.</p>
-    </li>
-    <li>
-      <h3>Buka akun live MT5 jenis STP <span class="tag you">ANDA</span></h3>
-      <ul><li>Platform: <b>MetaTrader 5</b></li><li>Jenis akun: <b>STP Cent</b> (mata uang USC, disarankan) atau <b>Standard STP</b> (USD, modal mulai $1.000)</li><li><b>Jangan pilih Raw ECN atau Pro ECN</b>, akun itu tidak bisa ikut program</li></ul>
-      <p>Catat <b>nomor akun MT5</b> dan nama server yang dikirim Vantage lewat email.</p>
-    </li>
-    <li>
-      <h3>Deposit <span class="tag you">ANDA</span></h3>
-      <p>Deposit lewat portal Vantage ke akun tadi. Akun Cent disarankan mulai <b>$50</b>, yang tampil sebagai <b>5.000 USC</b>. Akun Standard disarankan mulai <b>$1.000</b>.</p>
-    </li>
-    <li>
-      <h3>Kirim bukti ke admin <span class="tag you">ANDA</span></h3>
-      <p>Chat <a href="https://t.me/phantomgen3_Admin">@phantomgen3_Admin</a> dan kirim:</p>
-      <ul><li>Screenshot yang menampilkan <b>nomor akun MT5</b> dan jenis akun (<b>STP Cent</b> atau <b>Standard STP</b>)</li><li>Screenshot <b>bukti deposit</b></li></ul>
-      <p><b>Jangan kirim password</b> di langkah ini.</p>
-    </li>
-    <li>
-      <h3>Verifikasi & aktivasi <span class="tag adm">ADMIN</span></h3>
-      <p>Admin mencocokkan nomor akun Anda di portal partner Vantage. Setelah cocok, admin mengirim <b>link sambung</b> ke bot <b>@PhantomGen3_bot</b>. Buka link itu, lalu ketuk <b>🔐 Isi / ganti password MT5</b> dan isi password trading MT5 Anda di form.</p>
-      <ul><li>Password <b>dienkripsi di HP Anda</b> sebelum dikirim. Telegram, website dan admin hanya melihat teks acak; hanya server Phantom yang bisa membukanya.</li><li><b>Jangan pernah mengirim password lewat chat</b>, termasuk ke admin. Admin tidak pernah memintanya.</li><li>Yang diisi hanya password <b>MT5</b>. Password email atau portal Vantage <b>tidak pernah</b> diminta.</li><li>Setelah password diterima, admin mengaktifkan agent untuk akun Anda.</li></ul>
-    </li>
-    <li>
-      <h3>Pantau di Telegram <span class="tag you">ANDA</span></h3>
-      <p>Anda menerima kartu setiap entry dan close, lengkap dengan alasan eksekusi, SL dan TP. Selesai, agent berjalan 24 jam.</p>
-    </li>
-  </ol>
-</section>
+<section id="setelah" class="dark" style="padding:72px 0"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h2 style="font-size:clamp(30px,3.4vw,40px);font-weight:700">Setelah AI Agent aktif</h2>
+<p style="font-size:18px;color:#CFE3DA">Atur sendiri dari Telegram. Setiap perubahan dijelaskan dulu artinya sebelum berlaku.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px"><div style="background:#0E1A15;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px"><code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:#5EF0B0">/risk 2</code><p style="font-size:15px;line-height:1.5;color:#CFE3DA">Risiko per trade dalam % equity (default 2%).</p></div><div style="background:#0E1A15;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px"><code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:#5EF0B0">/limit 6</code><p style="font-size:15px;line-height:1.5;color:#CFE3DA">Batas loss harian. Entry berhenti sampai sesi berikutnya.</p></div><div style="background:#0E1A15;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px"><code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:#5EF0B0">/partial on</code><p style="font-size:15px;line-height:1.5;color:#CFE3DA">Di TP1 (1R) tutup 50% lot dan SL ke entry (BE). /partial off: di TP1 hanya SL ke BE, lot penuh ke TP2.</p></div><div style="background:#0E1A15;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px"><code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:#5EF0B0">/pause</code><p style="font-size:15px;line-height:1.5;color:#CFE3DA">Stop entry baru. Posisi yang terbuka tetap punya SL.</p></div></div>
+</div></section>
 
-<section id="setelah">
-  <h2>Setelah agent aktif</h2>
-  <p>Pengaturan akun Anda bisa diubah lewat Telegram. Setiap perubahan ditampilkan dulu artinya sebelum berlaku.</p>
-  <table>
-    <tr><td><code>/risk 2</code></td><td>Risiko per trade, persen dari ekuitas (bawaan 2%)</td></tr>
-    <tr><td><code>/limit 6</code></td><td>Batas loss harian; agent berhenti entry sampai sesi berikutnya</td></tr>
-    <tr><td><code>/partial on</code></td><td>Di TP1 (1R) 50% lot ditutup dan SL dipindah ke entry (BE). <code>/partial off</code>: di TP1 hanya SL ke BE, seluruh lot dibiarkan ke TP2</td></tr>
-    <tr><td><code>/pause</code></td><td>Hentikan entry baru; posisi terbuka tetap dijaga SL-nya</td></tr>
-  </table>
-</section>
+<section id="tanya" class="mint" style="padding:72px 0"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2" style="text-align:center;padding-bottom:12px">Pertanyaan umum</h2><details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Apakah profit dijamin?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Tidak. AI Agent pasti mengalami loss. Lihat semua hasilnya di <a href="/audit">halaman audit</a>.</p></details><details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Aman memberikan password MT5?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Password MT5 hanya bisa dipakai untuk trading. Withdraw butuh login portal Vantage Anda sendiri, yang tidak pernah diminta. Password diisi lewat form terenkripsi di bot, bukan di chat, disimpan terenkripsi di VPS Phantom, dan bisa Anda ganti kapan saja untuk memutus akses.</p></details><details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Apakah Phantom memegang dana saya?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Tidak. Dana tetap di akun Vantage atas nama Anda. Hanya Anda yang bisa deposit dan withdraw lewat portal.</p></details><details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Bisa berhenti kapan saja?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Bisa. Kabari admin, akun Anda dilepas dari AI Agent, lalu ganti password MT5.</p></details><details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Kenapa Cent, bukan Standard?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Cent memungkinkan lot sangat kecil sehingga risiko per trade tetap terukur di modal kecil. Lot terkecil Standard 100x lebih besar, jadi di bawah $1.000 banyak setup terlewat dan partial tidak jalan. Raw ECN dan Pro ECN tidak bisa ikut.</p></details>
+</div></section>
 
-<section id="tanya">
-  <h2>Pertanyaan umum</h2>
-  <details><summary>Apakah profit dijamin?</summary><p>Tidak. Agent bisa dan akan mengalami loss. Lihat semua hasil apa adanya di <a href="/audit">audit live</a>.</p></details>
-  <details><summary>Apakah aman memberikan password MT5?</summary><p>Password MT5 hanya bisa dipakai untuk trading. Penarikan dana hanya bisa lewat portal Vantage dengan login Anda sendiri, yang tidak pernah kami minta. Password Anda isi sendiri lewat form terenkripsi di bot, tidak pernah lewat chat, lalu disimpan terenkripsi di VPS Phantom. Anda bisa menggantinya kapan saja untuk memutus akses.</p></details>
-  <details><summary>Apakah dana saya dipegang Phantom?</summary><p>Tidak. Dana tetap di akun Vantage atas nama Anda. Deposit dan penarikan hanya bisa Anda lakukan sendiri lewat portal Vantage.</p></details>
-  <details><summary>Bisa berhenti kapan saja?</summary><p>Bisa. Kabari admin, akun Anda dilepas dari agent, lalu ganti password MT5 Anda.</p></details>
-  <details><summary>Kenapa disarankan akun Cent? Bisa pakai Standard?</summary><p>Akun Cent memungkinkan ukuran lot yang sangat kecil, sehingga risiko per trade tetap terukur walau modalnya kecil. Akun Standard STP boleh dipakai, tapi lot terkecilnya 100 kali lebih besar. Dengan modal di bawah $1.000, agent akan sering melewati setup karena lot minimum sudah melebihi batas risiko 2%, dan partial di 1R tidak berjalan. Akun Raw ECN dan Pro ECN tidak bisa ikut program.</p></details>
-  <div class="cta">
-    <a class="btn pri" href="https://t.me/phantomgen3_Admin">💬 Chat Admin Phantom</a>
-    <a class="btn sec" href="https://t.me/phantomgen3">📢 Channel @phantomgen3</a>
-  </div>
+<section style="padding:64px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
+<h2 class="h2">Masih ragu? Tanya dulu saja.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="pill go" href="https://t.me/phantomgen3_Admin">Chat Admin Phantom</a><a class="pill line" href="https://t.me/phantomgen3" style="font-weight:700">Channel @phantomgen3</a></div>
 </section>
-
-<footer>
-  <p>Phantom Gen 3 adalah layanan sewa AI Agent perorangan, bukan penasihat keuangan dan bukan broker. Trading CFD emas berisiko tinggi; hasil masa lalu tidak menjamin hasil ke depan. Vantage adalah merek milik pemiliknya.</p>
-  <p><a href="/">← Kembali ke halaman utama</a></p>
-</footer>
 </main>
+<footer class="foot"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:12px"><img src="/emblem.jpg" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover"><span style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#fff">PHANTOM GEN 3</span></div>
+<div class="links"><a href="https://t.me/phantomgen3">Channel @phantomgen3</a><a href="https://t.me/phantomgen3_Admin">Admin Phantom</a><a href="/audit">Audit live</a><a href="/panduan">Panduan sewa</a></div>
+</div>
+<p style="font-size:13px;line-height:1.6;color:#9FC4B4;max-width:940px">Peringatan risiko: trading CFD emas (XAUUSD) berisiko tinggi dan bisa menghabiskan sebagian atau seluruh modal. Hasil masa lalu maupun simulasi tidak menjamin hasil ke depan dan tidak ada jaminan profit. Penyewa menentukan sendiri risiko dan batas loss hariannya. Phantom Gen 3 adalah layanan sewa AI Agent perorangan, bukan perusahaan, manajer investasi, penasihat keuangan atau broker; isi situs ini bukan saran investasi, dan tidak berafiliasi dengan bot atau merek bernama mirip. Vantage adalah merek milik pemiliknya.</p>
+<p style="font-size:13px;color:#9FC4B4">© 2026 Phantom Gen 3</p>
+</div></footer>
+<a class="float" href="https://t.me/phantomgen3_Admin">Chat Admin</a>
+
 </body>
 </html>

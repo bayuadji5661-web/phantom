@@ -2,419 +2,209 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phantom Gen 3 — AI Agent emas yang menjelaskan setiap entry</title>
-<meta name="description" content="AI Agent trading emas XAUUSD dengan strategi Zone Strike, analisa makro dan AI Deep Reflection. Semua trade agent tercatat terbuka dengan alasan eksekusinya. Beta gratis 1 bulan, 10 slot.">
+<meta name="description" content="AI Agent trading XAUUSD dengan strategi Zone Strike, jalan 24 jam di VPS, kontrol lewat Telegram. Beta gratis 1 bulan, 10 slot.">
 <meta name="theme-color" content="#060908">
-<meta property="og:type" content="website">
 <meta property="og:title" content="Phantom Gen 3 — AI Agent emas yang menjelaskan setiap entry">
-<meta property="og:description" content="AI Agent trading emas XAUUSD dengan strategi Zone Strike, analisa makro dan AI Deep Reflection. Semua trade agent tercatat terbuka dengan alasan eksekusinya. Beta gratis 1 bulan, 10 slot.">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:description" content="AI Agent trading XAUUSD dengan strategi Zone Strike, jalan 24 jam di VPS, kontrol lewat Telegram. Beta gratis 1 bulan, 10 slot.">
 <meta property="og:image" content="https://phantomgen3.com/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#060908}
 *{box-sizing:border-box}
-a{color:#34D399;text-decoration:none}a:hover{color:#E6ECE9}
-details summary{cursor:pointer;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details[open] .fq-plus{transform:rotate(45deg)}
-details[open] .chev{transform:rotate(180deg)}
-
-.tile{background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:16px 18px}
-.tl{font-size:12px;color:#9BA7A1}.tv{font-family:'JetBrains Mono',monospace;font-size:22px;color:#EEF2F0;margin-top:2px}
-.ts{font-size:12px;color:#76827C;margin-top:2px}
-.chip{background:transparent;color:#B3BEB9;border:1px solid #34453D;border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif;min-height:36px;cursor:pointer}
-.chip.on{background:#34D399;color:#02140B;border-color:#34D399;font-weight:600}
-.chip:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #34D399;outline-offset:2px}
-@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.tile{padding:12px 14px}.tv{font-size:19px}}
-html{scroll-behavior:smooth}section[id]{scroll-margin-top:12px}
-
-section > div[style*="padding:clamp(56px,8vw,96px)"]{padding:clamp(40px,6vw,72px) clamp(16px,4vw,40px)!important}
-div[style*="background:#0E1412"]{padding:18px!important}
-div[style*="background:#0E1412"][style*="border-radius:20px"]{border-radius:16px!important}
-h2[style*="Space Grotesk"]{font-size:clamp(24px,3vw,38px)!important}
-p[style*="margin:0 0 40px"]{margin-bottom:24px!important}
-.g-feat{gap:12px!important}
-@media (min-width:900px){.tiles:not(.tiles4){grid-template-columns:repeat(5,minmax(0,1fr))!important}}
-@media (max-width:640px){
-  .tiles.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  body{font-size:15px}
-  section > div[style*="padding:clamp(56px,8vw,96px)"]{padding:36px 16px!important}
-  section#top{padding:32px 16px 28px!important;gap:28px!important}
-  h1{font-size:30px!important}
-  h2[style*="Space Grotesk"]{font-size:23px!important;line-height:1.2!important}
-  h3[style*="Space Grotesk"]{font-size:19px!important}
-  p[style*="font-size:17px"]{font-size:15px!important}
-  div[style*="background:#0E1412"]{padding:14px!important;border-radius:14px!important}
-  .g-feat,.g-steps,.g-risk,.g-daftar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-  .g-feat > div{gap:6px!important}
-  .g-feat > div > div:first-child > span:last-child{display:none!important}
-  .g-feat > div > div:first-child > span:first-child{width:32px!important;height:32px!important;border-radius:9px!important}
-  .g-feat > div > div:first-child svg{width:18px;height:18px}
-  .g-feat h3{font-size:15px!important;line-height:1.25}
-  .g-feat p,.g-steps p,.g-risk div[style*="font-size:14px"],.g-daftar div[style*="font-size:15px"]{font-size:13px!important;line-height:1.5}
-  .g-steps > div div[style*="font-weight:600"],.g-risk > div > div:first-child,.g-daftar li > div:nth-child(2){font-size:15px!important}
-  .g-daftar li{padding-top:12px!important}
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
-  .tile{padding:10px 10px!important;border-radius:12px}
-  .tv{font-size:16px!important}
-  .tl,.ts{font-size:10.5px!important}
-  #strat-cards{gap:10px!important}
-  span[style*="font-size:12px;background:#060908"]{font-size:11px!important;padding:4px 9px!important}
-}
-
-h1{background:linear-gradient(180deg,#F5F8F6 0%,#B9C3BF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-body{background-image:radial-gradient(900px 420px at 15% -80px,rgba(52,211,153,.07),transparent 70%);background-repeat:no-repeat}
-::selection{background:rgba(52,211,153,.3)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif;color:#0B2E22;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#0B6B47}a:hover{color:#064A31}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.bar{background:#0A3B2A;color:#fff;text-align:center;padding:11px 16px;font-size:15px;font-weight:600}
+.bar a{color:#5EF0B0}
+header.top{background:#fff;border-bottom:1px solid #E3ECE8;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#0A3B2A}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.brand b{font-size:22px;font-weight:800;letter-spacing:.22em}
+.brand small{font-size:13px;font-weight:700;letter-spacing:.18em;color:#6B7F77}
+.top-cta{display:flex;align-items:center;gap:22px}
+.top-cta .admin{font-size:14px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:#0A3B2A}
+.btn-dark{background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.1em;padding:10px 18px;border-radius:8px}
+nav.menu{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:14px;font-weight:700;letter-spacing:.14em}
+nav.menu a{text-decoration:none;color:#0A3B2A}
+nav.menu a.on{color:#0B8A5A;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;padding:15px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.pill.go{background:#1FDB8F;color:#03140C!important}.pill.go:hover{background:#3BE7A1}
+.pill.ghost{border-color:#fff;color:#fff!important}
+.pill.line{border-color:#0A3B2A;color:#0A3B2A!important;font-size:17px;padding:12px 26px;font-weight:600}
+.dark{background:#050B08;color:#fff}
+.deep{background:#0A3B2A;color:#fff}
+.mint{background:#EEF7F3}.cream{background:#F4F7F2}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;color:#5EF0B0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;color:#0B8A5A}
+.h2{font-size:40px;font-weight:700;line-height:1.15;color:#0A3B2A}
+.muted{color:#3F5A4F}
+.wave{display:block;width:100%;height:100px}
+.grid{display:grid;gap:22px}
+.card{background:#fff;border-radius:20px}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+footer.foot{background:#0A3B2A;color:#CFE3DA;padding:48px 0 32px}
+footer.foot .links{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
+footer.foot a{color:#fff}
+.float{position:fixed;left:16px;bottom:16px;z-index:30;background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (max-width:760px){header.top{position:static}.brand b{font-size:17px;letter-spacing:.14em}.brand small{display:none}.brand img{width:38px;height:38px}.btn-dark{font-size:12px;padding:9px 12px}.wrap{padding:0 20px}.hide-sm{display:none!important}.h2{font-size:30px}nav.menu{gap:8px 18px;font-size:12px}.pill{font-size:16px;padding:13px 22px}.wave{height:60px}}
 </style>
 </head>
 <body>
-<noscript><div style="background:#0E1412;color:#D3DBD7;padding:12px 20px;font:14px Inter,sans-serif">Aktifkan JavaScript untuk melihat data audit live.</div></noscript>
-<div style="background:#060908;color:#EEF2F0;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;min-height:100%">
-
-<header style="border-bottom:1px solid #161F1B;background:#060908">
-<div style="max-width:1180px;margin:0 auto;padding:16px clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
-<a href="#top" style="display:flex;align-items:center;gap:10px;color:#EEF2F0">
-<img src="/emblem.jpg" width="34" height="34" alt="" style="border-radius:50%;display:block;box-shadow:0 0 0 1px #1E2A25,0 0 14px rgba(52,211,153,.18)">
-<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;letter-spacing:.5px">Phantom <span style="color:#34D399">Gen 3</span></span>
-</a>
-<nav aria-label="Navigasi utama" style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px">
-<a href="#teknologi" style="color:#B3BEB9">Teknologi</a>
-<a href="#cara-kerja" style="color:#B3BEB9">Cara kerja</a>
-<a href="#risiko" style="color:#B3BEB9">Risiko</a>
-<a href="audit" style="color:#B3BEB9">Hasil live</a>
-<a href="panduan" style="color:#B3BEB9">Panduan</a>
-<a href="#harga" style="color:#B3BEB9">Harga</a>
-<a href="#faq" style="color:#B3BEB9">FAQ</a>
+<div class="bar">Beta gratis 1 bulan untuk akun lewat link partner · 10 slot · <a href="https://t.me/phantomgen3">Ambil slot</a></div>
+<header class="top"><div class="wrap">
+<div class="top-row">
+<a class="brand" href="/"><img src="/emblem.jpg" alt="Logo Phantom Gen 3"><b>PHANTOM</b><small>GEN 3</small></a>
+<div class="top-cta"><a class="admin hide-sm" href="https://t.me/phantomgen3_Admin">CHAT ADMIN</a><a class="btn-dark" href="https://t.me/phantomgen3">GABUNG BETA</a></div>
+</div>
+<nav class="menu" aria-label="Menu utama">
+<a href="/" class="on" aria-current="page">BERANDA</a><a href="/audit">HASIL LIVE</a><a href="/panduan">PANDUAN SEWA</a><a href="/#harga">HARGA</a><a href="/#faq">FAQ</a>
 </nav>
-<a href="https://t.me/phantomgen3" style="background:#34D399;color:#02140B;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Gabung beta gratis</a>
-</div>
-</header>
+</div></header>
+<main>
 
-<section id="top" style="max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(20px,5vw,48px) clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 460px;min-width:0">
-<div style="display:inline-flex;align-items:center;gap:8px;border:1px solid #2A3933;border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#B3BEB9;margin-bottom:22px">
-<span style="width:8px;height:8px;border-radius:50%;background:#5FD39B;display:inline-block"></span>XAUUSD · live di akun real · Zone Strike sejak 26 Nov 2026
+<section class="dark" id="top"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding-top:56px;padding-bottom:40px">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
+<p class="eyebrow">XAUUSD · LIVE DI AKUN REAL · 24 JAM DI VPS</p>
+<h1 style="font-size:clamp(40px,5.2vw,62px);line-height:1.05;font-weight:800">Trading emas yang lebih disiplin</h1>
+<p style="font-size:21px;line-height:1.45;color:#D5E2DC;max-width:520px">Delapan lapis kecerdasan membaca struktur, makro dan berita, lalu menjelaskan setiap entry lewat Telegram.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:6px"><a class="pill go" href="https://t.me/phantomgen3">Gabung beta gratis</a><a class="pill ghost" href="/audit"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Lihat hasil live</a></div>
 </div>
-<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1.08;letter-spacing:-1px;margin:0 0 20px">Mesin trading emas dengan <span style="color:#34D399">delapan lapis kecerdasan</span>.</h1>
-<p style="color:#B3BEB9;font-size:clamp(16px,1.5vw,19px);margin:0 0 30px;max-width:580px">Struktur pasar, makro global, kalender berita dan AI Deep Reflection bekerja bersama untuk XAUUSD, 24 jam di VPS kami. Setiap entry datang dengan alasan yang bisa Anda baca, dan setiap loss dibedah oleh AI.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px">
-<a href="https://t.me/phantomgen3" style="background:#34D399;color:#02140B;font-weight:600;padding:14px 22px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center;gap:8px">Gabung beta gratis 1 bulan
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#02140B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a href="audit" style="border:1px solid #34453D;color:#EEF2F0;font-weight:500;padding:14px 22px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center">Lihat hasil live</a>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:#9BA7A1">
-<span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>VPS dari kami</span>
-<span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>Kontrol via Telegram</span>
-<span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Lock loss harian</span>
-</div>
-</div>
+<div style="flex:1 1 400px;display:flex;justify-content:center"><img src="/emblem.jpg" alt="Phantom Gen 3" style="width:100%;max-width:500px;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 71%);mask-image:radial-gradient(circle,#000 56%,transparent 71%)"></div>
+</div></section>
 
-<div style="flex:1 1 380px;min-width:0;max-width:520px">
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:18px;padding:22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;color:#CAD2CE">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:Inter,sans-serif">
-<span style="font-size:12px;color:#9BA7A1">Contoh kartu entry di Telegram</span>
-<span style="font-size:12px;background:#2A1C1F;color:#FF9C92;padding:3px 10px;border-radius:999px">SELL</span>
-</div>
-<div style="color:#EEF2F0;font-weight:500">PHANTOM · SELL · XAUUSD</div>
-<div style="color:#9BA7A1;margin-bottom:10px">26 Nov 2026 · 18:25 WIB</div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px">
-<div style="background:#060908;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#9BA7A1">Entry</div><div style="color:#EEF2F0">3564.49</div></div>
-<div style="background:#060908;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#9BA7A1">Stop loss</div><div style="color:#FF9C92">3573.37</div></div>
-<div style="background:#060908;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#9BA7A1">TP1 · 1R</div><div style="color:#6FDCA6">3555.65</div></div>
-<div style="background:#060908;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#9BA7A1">TP2 · likuiditas</div><div style="color:#6FDCA6">3551.28</div></div>
-</div>
-<div style="font-family:Inter,sans-serif;font-size:13px;line-height:1.6;color:#B3BEB9;border-top:1px solid #1E2A25;padding-top:12px"><span style="color:#34D399;font-weight:500">Alasan eksekusi: </span>harga kembali ke FVG M15 3566.55–3573.07, menyapu high mikro di 3569.69, lalu M1 membentuk MSS turun. SL di atas zona. Separuh posisi ditutup di 1R lalu SL ke BE, sisanya menuju likuiditas.</div>
-</div>
-<p style="font-size:12px;color:#76827C;margin:10px 4px 0">Kartu asli dari trade live. Trade ini berakhir loss −0,96R; semua hasil, menang atau kalah, tercatat.</p>
-</div>
+<section style="padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
+<h2 style="font-size:clamp(26px,3vw,36px);font-weight:700;color:#0A3B2A">Setiap trade tercatat terbuka, untung maupun rugi.</h2>
+<a class="pill line" href="/audit">Buka audit</a>
 </section>
 
-<section id="teknologi" style="border-top:1px solid #161F1B">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">TEKNOLOGI · DELAPAN LAPIS KECERDASAN</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,46px);line-height:1.12;margin:0 0 14px;max-width:820px">Bukan EA indikator biasa. Phantom membaca pasar seperti satu tim analis yang bekerja 24 jam.</h2>
-<p style="color:#B3BEB9;max-width:720px;margin:0 0 40px;font-size:17px">Struktur harga, fundamental makro, kalender berita dan AI bekerja dalam satu sistem. Setiap lapis punya satu tugas, dan sebuah order baru dikirim setelah semuanya sepakat.</p>
-<div class="g-feat" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px"><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">TEKNIKAL</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Mesin struktur pasar</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Membaca bias H1, zona FVG dan order block M15, sapuan likuiditas, dan pergeseran struktur M1 setiap menit, tanpa lelah dan tanpa emosi.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">MAKRO</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Macro intelligence</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Memantau dolar (DXY), yield obligasi AS 2 dan 10 tahun, real yield, dan VIX. Setiap sinyal dinilai searah atau melawan arus fundamental emas.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 016 6c0 2.5-1.4 3.8-2.5 5-.8.8-1.5 1.7-1.5 3h-4c0-1.3-.7-2.2-1.5-3C7.4 12.8 6 11.5 6 9a6 6 0 016-6z"/><path d="M10 21h4"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">AI</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">AI Deep Reflection</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Setelah rangkaian loss, AI membedah setiap trade: apa yang berbeda dari trade menang, seberapa yakin, dan uji apa yang perlu dijalankan berikutnya.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">RANKING</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Skor kandidat 0–100</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Setiap setup diberi skor teknikal dan makro. Saat beberapa sinyal muncul bersamaan, hanya yang terbaik yang dieksekusi.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">BERITA</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">News guard</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Kalender ekonomi dipantau terus. Entry ditahan di sekitar rilis berita besar, saat spread melebar dan harga liar.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">RISIKO</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Risk engine berlapis</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Lot dihitung dari equity, SL dipasang di broker sejak awal, BE otomatis di 1R, dan entry terkunci saat batas loss harian tercapai.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">UJI</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Shadow lab</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Strategi baru berjalan berdampingan di pasar live tanpa order. Hanya yang terbukti lebih baik yang naik ke akun Anda.</p></div><div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="width:42px;height:42px;border-radius:12px;background:#15201B;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9BA7A1;border:1px solid #2A3933;border-radius:999px;padding:3px 9px">TELEGRAM</span></div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:4px 0 0">Laporan Telegram real time</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Kartu entry dengan grafik, alasan eksekusi, SL dan TP, kartu close dengan hasil, ringkasan status, dan hasil analisa AI.</p></div></div>
+<section class="deep"><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;padding-top:64px;padding-bottom:40px">
+<div style="display:flex;gap:18px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="32" height="24" rx="3"/><path d="M14 38h16M22 32v6M12 24l7-7 5 5 8-9"/></svg><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:26px;font-weight:600;line-height:1.2">Jalan 24 jam di VPS kami</h3><p style="font-size:17px;line-height:1.5;color:#CFE3DA">Tanpa PC menyala, tanpa install apa pun di HP Anda.</p></div></div>
+<div style="display:flex;gap:18px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l28-12-10 30-5-12z"/><path d="M21 26l15-18"/></svg><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:26px;font-weight:600;line-height:1.2">Kontrol penuh dari Telegram</h3><p style="font-size:17px;line-height:1.5;color:#CFE3DA">Atur risk, limit harian, partial dan pause sendiri.</p></div></div>
+<div style="display:flex;gap:18px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="24" height="18" rx="3"/><path d="M15 20v-6a7 7 0 0 1 14 0v6M22 27v5"/></svg><div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:26px;font-weight:600;line-height:1.2">Lock loss harian otomatis</h3><p style="font-size:17px;line-height:1.5;color:#CFE3DA">Entry berhenti saat batas tercapai, lanjut sesi berikutnya.</p></div></div>
 </div>
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c60-20 130-52 260-52 260 0 400 82 660 82s360-82 520-82v112H0z" fill="#fff"/></svg>
 </section>
 
-<section id="makro-ai" style="border-top:1px solid #161F1B;background:#0A0F0D">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;gap:24px">
-
-<div style="flex:1 1 440px;min-width:0;background:#0E1412;border:1px solid #1E2A25;border-radius:20px;padding:clamp(22px,3vw,32px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">MACRO INTELLIGENCE</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.2;margin:0 0 10px">Emas bergerak karena dolar dan suku bunga. Phantom memantau keduanya.</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0 0 18px">Data resmi bank sentral AS (FRED) dan harga pasar dibaca setiap hari. Tren 20 hari menentukan apakah fundamental sedang menekan atau mendukung emas, lalu setiap sinyal diberi nilai searah atau melawan arus.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
-<span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#060908;border:1px solid #2A3933;border-radius:999px;padding:6px 12px;color:#CAD2CE">DXY · dolar AS</span>
-<span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#060908;border:1px solid #2A3933;border-radius:999px;padding:6px 12px;color:#CAD2CE">US10Y · yield 10 tahun</span>
-<span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#060908;border:1px solid #2A3933;border-radius:999px;padding:6px 12px;color:#CAD2CE">US2Y · yield 2 tahun</span>
-<span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#060908;border:1px solid #2A3933;border-radius:999px;padding:6px 12px;color:#CAD2CE">Real yield 10Y</span>
-<span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#060908;border:1px solid #2A3933;border-radius:999px;padding:6px 12px;color:#CAD2CE">VIX · sentimen risiko</span>
-</div>
-<div style="background:#060908;border-radius:14px;padding:16px;font-size:14px;color:#CAD2CE;line-height:1.65"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399">Contoh di kartu entry</span><br>Kondisi fundamental 20 hari cenderung menekan emas. Arah SELL searah dengan kesimpulan makro, sehingga skor makro ditambahkan ke skor teknikal.</div>
-</div>
-
-<div style="flex:1 1 440px;min-width:0;background:#0E1412;border:1px solid #1E2A25;border-radius:20px;padding:clamp(22px,3vw,32px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">AI DEEP REFLECTION</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.2;margin:0 0 10px">Setiap loss dibedah oleh AI. Pelajarannya diuji, bukan ditebak.</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0 0 18px">Saat batas loss tercapai, AI menerima seluruh data trade hari itu dan menulis laporan: bukti, tingkat keyakinan, dan uji yang perlu dijalankan. Perbaikan baru dipakai setelah lolos uji di shadow lab, jadi AI tidak pernah berjudi dengan uang Anda.</p>
-<div style="background:#060908;border-radius:14px;padding:16px;font-size:14px;line-height:1.65;color:#CAD2CE;display:grid;gap:8px">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399">Kutipan laporan AI, 26 Nov 2026</div>
-<div><span style="color:#9BA7A1">Temuan · </span>skor total tidak memisahkan trade menang dan kalah; filter skor saja tidak akan memperbaiki hasil.</div>
-<div><span style="color:#9BA7A1">Ketidakpastian · </span>sampel 14 trade terlalu kecil untuk memisahkan setup lemah dari variasi normal.</div>
-<div><span style="color:#9BA7A1">Uji berikutnya · </span>bandingkan pemilihan target berbasis R di shadow, tanpa mengubah entry live.</div>
-</div>
-</div>
-
-<div style="flex:1 1 100%;background:#0E1412;border:1px solid #1E2A25;border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-wrap:wrap;gap:24px;align-items:center">
-<div style="flex:1 1 380px;min-width:0">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">SHADOW LAB · UJI 60 HARI</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.2;margin:0 0 10px">Zone Strike naik ke live setelah mengalahkan semua pesaingnya.</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Empat strategi diputar ulang menit demi menit pada 60 hari data emas, dengan aturan yang sama persis dengan agent live. Hanya Zone Strike yang positif di kedua paruh periode.</p>
-</div>
-<div style="flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<div style="background:#060908;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9BA7A1">Trade diuji</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px">206</div></div>
-<div style="background:#060908;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9BA7A1">Win rate</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px">56%</div></div>
-<div style="background:#060908;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9BA7A1">Hasil total</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#6FDCA6">+37,6R</div></div>
-<div style="background:#060908;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9BA7A1">Paruh 1 / paruh 2</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#6FDCA6">+15,9 / +21,7</div></div>
-<div style="grid-column:1 / -1;font-size:12px;color:#76827C">Hasil simulasi 27 Sep–26 Nov 2026 pada data M1 XAUUSD, tanpa slippage. Simulasi bukan hasil live dan tidak menjamin hasil ke depan.</div>
-</div>
-</div>
-</div>
+<section style="background:linear-gradient(#fff,#EEF7F3);padding:8px 0 44px;text-align:center">
+<p style="font-size:14px;font-weight:700;letter-spacing:.2em;color:#4E6A5E;padding-bottom:20px">DATA YANG DIBACA SETIAP HARI</p>
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;font-size:clamp(18px,2vw,26px);font-weight:700;color:#6E887D">
+<span>XAUUSD M1·M15·H1</span><span>DXY</span><span>US10Y</span><span>US2Y</span><span>Real Yield</span><span>VIX</span><span>FRED</span><span>Kalender Berita</span></div>
 </section>
 
-<section id="cara-kerja" style="border-top:1px solid #161F1B;background:#0A0F0D">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">CARA KERJA · ZONE STRIKE</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:0 0 48px">
-<div style="background:#0E1412;border:2px solid #34D399;border-radius:18px;padding:24px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600">Zone Strike</span><span style="display:inline-flex;align-items:center;gap:6px;background:#13291F;color:#6FDCA6;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px"><span style="width:7px;height:7px;border-radius:50%;background:#5FD39B;display:inline-block"></span>AKTIF</span></div>
-<p style="color:#B3BEB9;font-size:15px;margin:0 0 14px">Menunggu harga kembali ke zona FVG atau order block M15, membiarkan likuiditas tersapu, lalu menyerang saat struktur M1 berbalik.</p>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9BA7A1">M15 → M1 · 3–4 entry/hari · TP1 1R + target likuiditas</div>
-</div>
-<div style="background:#0E1412;border:1px dashed #34453D;border-radius:18px;padding:24px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><span style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;color:#CAD2CE">Liquidity Raid</span><span style="background:#141B18;color:#D3DBD7;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">SEGERA</span></div>
-<p style="color:#9BA7A1;font-size:15px;margin:0 0 14px">Strategi kedua yang memburu sapuan likuiditas di level penting sesi Asia, London dan New York. Sedang disempurnakan di shadow lab sebelum dirilis.</p>
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#76827C">M5/M1 · rilis setelah lolos uji 60 hari</div>
-</div>
-</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 14px;max-width:720px">Empat syarat harus terpenuhi sebelum satu order dikirim.</h2>
-<p style="color:#B3BEB9;max-width:680px;margin:0 0 40px">AI Agent menunggu harga kembali ke zona penting, membersihkan likuiditas, lalu berbalik dengan konfirmasi. Hasilnya sekitar 3–4 entry per hari, bukan puluhan.</p>
-<div class="g-steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px">
-<div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:14px">01</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 8px">Zona POI M15</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">FVG atau order block di M15, searah bias H1. Zona yang sudah lewat tidak dipakai lagi.</p>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px">
-<div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:14px">02</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 8px">Sapuan likuiditas</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Harga harus menyapu high atau low mikro di sekitar zona, tempat stop trader lain menumpuk.</p>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px">
-<div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:14px">03</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 8px">Konfirmasi MSS M1</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">Candle M1 close menembus pivot terakhir. Tanpa konfirmasi ini, tidak ada entry.</p>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:22px">
-<div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:14px">04</div>
-<h3 style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 8px">Eksekusi dan kelola</h3>
-<p style="color:#9BA7A1;font-size:15px;margin:0">SL di luar zona. Di 1R SL pindah ke BE, partial 50% bisa Anda pilih, sisanya ke target likuiditas.</p>
-</div>
-</div>
-<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:#060908;border:1px solid #1E2A25;border-radius:14px;padding:16px 20px;font-size:14px;color:#B3BEB9">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
-<span style="flex:1 1 300px">Keputusan live dijalankan oleh aturan tetap di kode, bukan oleh AI chat. Aturan yang sama dipakai untuk simulasi, jadi hasil live bisa dibandingkan apa adanya.</span>
-</div>
-</div>
-</section>
+<section class="mint" id="cara-kerja" style="padding:24px 0 72px"><div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 class="h2" style="text-align:center">Apa yang dikerjakan Phantom hari ini?</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+<div class="card" style="overflow:hidden"><div style="height:170px;background:#0A3B2A;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="120" height="90" viewBox="0 0 120 90" fill="none" stroke="#5EF0B0" stroke-width="2.5"><rect x="20" y="30" width="80" height="26" rx="4" fill="#0F5A3F"/><path d="M6 80l22-30 14 12 18-36 16 22 16-14 22 30"/></svg></div><div style="padding:22px;display:flex;flex-direction:column;gap:8px"><span class="kicker" style="font-size:12px">AKTIF</span><h3 style="font-size:24px;font-weight:700">Zone Strike</h3><p class="muted" style="font-size:16px;line-height:1.5">Tunggu harga kembali ke zona M15, sapu likuiditas, masuk saat struktur M1 berbalik.</p></div></div>
+<div class="card" style="overflow:hidden"><div style="height:170px;background:#16241E;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="120" height="90" viewBox="0 0 120 90" fill="none" stroke="#C9D3CF" stroke-width="2.5"><path d="M6 40h108" stroke-dasharray="6 6"/><path d="M8 70l24-18 18 8 20-38 12 30 18-10 14 20"/></svg></div><div style="padding:22px;display:flex;flex-direction:column;gap:8px"><span class="kicker" style="font-size:12px;color:#6B7F77">SEGERA</span><h3 style="font-size:24px;font-weight:700">Liquidity Raid</h3><p class="muted" style="font-size:16px;line-height:1.5">Berburu sapuan likuiditas di killzone. Masih diuji di shadow lab.</p></div></div>
+<div class="card" style="overflow:hidden"><div style="height:170px;background:#0F5A3F;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#fff" stroke-width="2.5"><path d="M45 8l30 12v22c0 20-13 33-30 40C28 75 15 62 15 42V20z"/><path d="M32 45l9 9 17-19"/></svg></div><div style="padding:22px;display:flex;flex-direction:column;gap:8px"><span class="kicker" style="font-size:12px">SELALU JAGA</span><h3 style="font-size:24px;font-weight:700">News Guard</h3><p class="muted" style="font-size:16px;line-height:1.5">Entry ditahan di sekitar rilis berita besar dan saat spread melebar.</p></div></div>
+<div class="card" style="overflow:hidden"><div style="height:170px;background:#050B08;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#5EF0B0" stroke-width="2.5"><circle cx="45" cy="45" r="30"/><path d="M45 15v60M15 45h60M24 24l42 42M66 24L24 66" opacity=".5"/><circle cx="45" cy="45" r="8" fill="#5EF0B0"/></svg></div><div style="padding:22px;display:flex;flex-direction:column;gap:8px"><span class="kicker" style="font-size:12px">AI</span><h3 style="font-size:24px;font-weight:700">Deep Reflection</h3><p class="muted" style="font-size:16px;line-height:1.5">Setiap loss dibedah AI. Pelajarannya diuji dulu, bukan ditebak.</p></div></div>
+</div></div></section>
 
-<section id="risiko" style="border-top:1px solid #161F1B">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;gap:48px">
-<div style="flex:1 1 340px;min-width:0">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">MANAJEMEN RISIKO</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 14px">Anda yang menentukan seberapa besar risikonya.</h2>
-<p style="color:#B3BEB9;margin:0 0 20px">Semua pengaturan bisa diubah kapan saja lewat Telegram. Kami tidak membatasi pilihan Anda, tapi agent selalu menampilkan apa artinya sebelum pengaturan berlaku.</p>
-<div style="background:#141B18;border:1px solid #1F5C41;border-radius:14px;padding:16px 18px;font-size:14px;color:#D3DBD7">Contoh: risiko 10% per trade berarti 6 loss beruntun bisa menghabiskan sekitar setengah modal. Risiko yang lebih besar mempercepat untung maupun rugi.</div>
+<section id="teknologi" style="padding:80px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 420px;background:#050B08;border-radius:24px;padding:28px;color:#fff;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:14px;color:#9FB4AB"><span style="font-weight:700;letter-spacing:.12em;color:#5EF0B0">PHANTOM · SELL · XAUUSD</span><span>26 Nov 2026 18:25 WIB</span></div>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:17px">
+<div style="background:#0E1A15;border-radius:12px;padding:12px 14px">Entry<br><b style="font-size:22px">3564.49</b></div>
+<div style="background:#0E1A15;border-radius:12px;padding:12px 14px">Stop loss<br><b style="font-size:22px">3573.37</b></div>
+<div style="background:#0E1A15;border-radius:12px;padding:12px 14px">TP1 (1R)<br><b style="font-size:22px">3555.65</b></div>
+<div style="background:#0E1A15;border-radius:12px;padding:12px 14px">TP2 likuiditas<br><b style="font-size:22px">3551.28</b></div></div>
+<p style="font-size:16px;line-height:1.55;color:#CFE3DA">Harga kembali ke FVG M15 3566.55–3573.07, menyapu high mikro 3569.69, lalu M1 membentuk MSS bearish. Separuh posisi ditutup di 1R, SL ke BE.</p>
+<p style="font-size:14px;color:#9FB4AB">Hasil trade live ini: −0.96R. Semua hasil dicatat apa adanya.</p>
 </div>
-<div class="g-risk" style="flex:1.4 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Risiko per trade</div><div style="font-size:14px;color:#9BA7A1">Persen dari equity. Bawaan 2%, bisa Anda ubah.</div>
-<div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#34D399">/risk 2</div>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Batas loss harian</div><div style="font-size:14px;color:#9BA7A1">Agent berhenti entry sampai sesi berikutnya setelah batas tercapai.</div>
-<div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#34D399">/limit 6</div>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Partial di 1R</div><div style="font-size:14px;color:#9BA7A1">Ambil 50% di 1R, atau biarkan penuh ke target. BE di 1R tetap berlaku.</div>
-<div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#34D399">/partial on</div>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Pause kapan saja</div><div style="font-size:14px;color:#9BA7A1">Hentikan entry baru dengan satu perintah. Posisi terbuka tetap dijaga SL-nya.</div>
-<div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#34D399">/pause</div>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Penjaga berita</div><div style="font-size:14px;color:#9BA7A1">Entry ditahan di sekitar rilis berita ekonomi besar.</div>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:16px;padding:20px">
-<div style="font-weight:600;margin-bottom:6px">Tahan gangguan VPS</div><div style="font-size:14px;color:#9BA7A1">Setelah restart, agent mengenali posisinya lagi dan melanjutkan SL, BE dan TP.</div>
-</div>
-</div>
-</div>
-</section>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:26px">
+<h2 class="h2">Empat alasan Phantom berbeda…</h2>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">MENJELASKAN</span><h3 style="font-size:22px;font-weight:700">Setiap entry ada alasannya</h3><p class="muted" style="font-size:16px;line-height:1.5">Kartu Telegram berisi zona, sapuan dan konfirmasi yang dipakai.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">MAKRO</span><h3 style="font-size:22px;font-weight:700">Membaca dolar dan suku bunga</h3><p class="muted" style="font-size:16px;line-height:1.5">Tren 20 hari DXY, yield dan VIX ikut menentukan skor sinyal.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">RISIKO</span><h3 style="font-size:22px;font-weight:700">SL di broker, BE di 1R</h3><p class="muted" style="font-size:16px;line-height:1.5">Lot dihitung dari equity, stop selalu terpasang di sisi broker.</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">TERUJI</span><h3 style="font-size:22px;font-weight:700">Strategi baru lewat shadow lab</h3><p class="muted" style="font-size:16px;line-height:1.5">Diuji live tanpa order dulu sebelum boleh trading.</p></div>
+</div></div></section>
 
-<section id="hasil" style="border-top:1px solid #161F1B;background:#0A0F0D">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">AUDIT LIVE · 100% ALGO TRADING</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 12px;max-width:720px">Setiap trade AI Agent tercatat terbuka.</h2>
-<p style="color:#B3BEB9;max-width:680px;margin:0 0 20px">Menang, BE maupun kalah, lengkap dengan alasan eksekusi, SL, TP dan jalannya posisi. Data dikirim langsung oleh agent sejak Zone Strike aktif.</p>
-<div class="tiles tiles4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px">
-<div class="tile"><div class="tl">Total pips</div><div class="tv" id="tz-net">–</div></div>
-<div class="tile"><div class="tl">Total R</div><div class="tv" id="tz-r">–</div></div>
-<div class="tile"><div class="tl">Total trade</div><div class="tv" id="tz-trades">–</div></div>
-<div class="tile"><div class="tl">Win rate</div><div class="tv" id="tz-wr">–</div></div>
+<section class="deep" style="padding:64px 0"><div class="wrap" style="display:flex;flex-direction:column;gap:30px;align-items:center;text-align:center">
+<h2 style="font-size:clamp(30px,3.4vw,40px);font-weight:700">Hasil live, langsung dari akun real</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;width:100%">
+<div style="background:#0F4C37;border-radius:18px;padding:24px"><p id="s-pips" style="font-size:44px;font-weight:800">–</p><p style="font-size:15px;color:#CFE3DA;letter-spacing:.08em">TOTAL PIPS</p></div>
+<div style="background:#0F4C37;border-radius:18px;padding:24px"><p id="s-r" style="font-size:44px;font-weight:800">–</p><p style="font-size:15px;color:#CFE3DA;letter-spacing:.08em">TOTAL R</p></div>
+<div style="background:#0F4C37;border-radius:18px;padding:24px"><p id="s-n" style="font-size:44px;font-weight:800">–</p><p style="font-size:15px;color:#CFE3DA;letter-spacing:.08em">TOTAL TRADE</p></div>
+<div style="background:#0F4C37;border-radius:18px;padding:24px"><p id="s-wr" style="font-size:44px;font-weight:800">–</p><p style="font-size:15px;color:#CFE3DA;letter-spacing:.08em">WIN RATE</p></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<a href="audit" style="background:#34D399;color:#02140B;font-weight:600;padding:13px 20px;border-radius:12px;min-height:46px;display:inline-flex;align-items:center">📊 Buka audit lengkap</a>
-<span id="tz-upd" style="font-size:13px;color:#9BA7A1">Memuat data live…</span>
-</div>
-</div>
-</section>
+<p id="s-note" style="font-size:14px;color:#9FC4B4">Memuat data live…</p>
+<a class="pill go" href="/audit">Buka audit lengkap</a>
+</div></section>
 
-<section id="daftar" style="border-top:1px solid #161F1B">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">CARA SEWA</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 36px;max-width:680px">Tanpa sewa VPS sendiri. Empat langkah dan AI Agent berjalan.</h2>
-<ol class="g-daftar" style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-<li style="border-top:2px solid #34D399;padding-top:18px"><div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:8px">Langkah 1</div><div style="font-weight:600;font-size:17px;margin-bottom:6px">Buka akun STP Vantage</div><div style="font-size:15px;color:#9BA7A1">Daftar lewat <a href="https://www.vtg-mkt-apac.com/id/open-live-account/?affid=MzYwMTY1NDI=&amp;invitecode=C9s0d2ST" target="_blank" rel="noopener">link partner Phantom</a> atau pakai kode undangan <b>C9s0d2ST</b> di aplikasi Vantage. Pilih <b>STP Cent</b> (disarankan) atau Standard STP dengan modal mulai $1.000. Akun Raw/Pro ECN tidak bisa ikut.</div></li>
-<li style="border-top:2px solid #34D399;padding-top:18px"><div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:8px">Langkah 2</div><div style="font-weight:600;font-size:17px;margin-bottom:6px">Deposit, disarankan $50</div><div style="font-size:15px;color:#9BA7A1">Akun Cent: $50 setara 5.000 USC, partial 50% di 1R tetap berjalan. Akun Standard: mulai $1.000.</div></li>
-<li style="border-top:2px solid #34D399;padding-top:18px"><div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:8px">Langkah 3</div><div style="font-weight:600;font-size:17px;margin-bottom:6px">Kirim bukti ke admin</div><div style="font-size:15px;color:#9BA7A1">Screenshot nomor akun MT5 (jenis akun STP) dan bukti deposit, ke admin <a href="https://t.me/phantomgen3_Admin">@phantomgen3_Admin</a>. Setelah akun dipastikan terdaftar lewat link partner kami, admin mengirim link sambung ke bot <b>@PhantomGen3_bot</b>. Password MT5 Anda isi sendiri lewat form terenkripsi di bot itu. Jangan pernah mengirim password lewat chat, termasuk ke admin.</div></li>
-<li style="border-top:2px solid #34D399;padding-top:18px"><div style="font-family:'JetBrains Mono',monospace;color:#34D399;font-size:13px;margin-bottom:8px">Langkah 4</div><div style="font-weight:600;font-size:17px;margin-bottom:6px">Pantau dan atur di Telegram</div><div style="font-size:15px;color:#9BA7A1">AI Agent berjalan 24 jam di VPS kami. Anda menerima kartu entry dan close, dan mengatur agent dengan perintah singkat.</div></li>
-</ol>
-<p style="margin:22px 0 0"><a href="panduan" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #34453D;border-radius:12px;color:#EEF2F0;text-decoration:none">📘 Baca panduan sewa lengkap →</a></p>
+<section class="cream" style="padding:80px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+<h2 class="h2">Mau mulai?<br>Cuma empat langkah.</h2>
+<p class="muted" style="font-size:18px;line-height:1.5">Akun tetap milik Anda. Dana ditarik sendiri lewat portal Vantage.</p>
+<a class="pill line" href="/panduan" style="align-self:flex-start">Baca panduan sewa</a>
 </div>
-</section>
-<section id="harga" style="border-top:1px solid #161F1B;background:#0A0F0D">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">HARGA</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 12px">Coba sebulan dulu, gratis.</h2>
-<p style="color:#B3BEB9;margin:0">Beta dibuka untuk 10 slot. Setelah bulan pertama, lanjut hanya kalau Anda mau.</p>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:860px;margin:0 auto">
-<div style="background:#0E1412;border:2px solid #34D399;border-radius:20px;padding:28px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px"><span style="font-weight:600">Beta · bulan pertama</span><span style="background:#34D399;color:#02140B;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">10 slot</span></div>
-<div style="font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:600;line-height:1.1">Gratis</div>
-<div style="font-size:14px;color:#9BA7A1;margin-bottom:20px">untuk akun yang dibuka lewat link partner Vantage kami</div>
-<ul style="list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;font-size:15px;color:#CAD2CE">
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>VPS dan AI Agent berjalan 24 jam</li>
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>Kartu entry dan close di Telegram</li>
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>Atur risiko, batas loss, partial, pause</li>
-</ul>
-<a href="https://t.me/phantomgen3" style="background:#34D399;color:#02140B;font-weight:600;padding:14px 20px;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center">Ambil slot beta</a>
-</div>
-<div style="background:#0E1412;border:1px solid #1E2A25;border-radius:20px;padding:28px">
-<div style="font-weight:600;margin-bottom:14px">Bulan berikutnya</div>
-<div style="font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:600;line-height:1.1">Rp 300.000</div>
-<div style="font-size:14px;color:#9BA7A1;margin-bottom:20px">per bulan, berhenti kapan saja</div>
-<ul style="list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;font-size:15px;color:#CAD2CE">
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>Semua fitur bulan pertama</li>
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>Pembaruan strategi yang sudah diuji</li>
-<li style="display:flex;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FDCA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M5 12l5 5L20 7"/></svg>Bayar via transfer bank, QRIS atau e-wallet</li>
-</ul>
-<a href="https://t.me/phantomgen3_Admin" style="border:1px solid #34453D;color:#EEF2F0;font-weight:500;padding:14px 20px;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center">💬 Chat Admin Phantom</a>
-</div>
-</div>
-</div>
-</section>
+<ol style="flex:1 1 460px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+<li class="card" style="border-radius:16px;padding:18px 22px;display:flex;gap:16px"><b style="font-size:22px;color:#0B8A5A">01</b><span style="font-size:17px;line-height:1.5">Buka akun Vantage STP Cent lewat link partner (kode C9s0d2ST).</span></li>
+<li class="card" style="border-radius:16px;padding:18px 22px;display:flex;gap:16px"><b style="font-size:22px;color:#0B8A5A">02</b><span style="font-size:17px;line-height:1.5">Deposit, disarankan $50 (5.000 USC).</span></li>
+<li class="card" style="border-radius:16px;padding:18px 22px;display:flex;gap:16px"><b style="font-size:22px;color:#0B8A5A">03</b><span style="font-size:17px;line-height:1.5">Kirim nomor akun dan bukti deposit ke @phantomgen3_Admin. Password diisi lewat form terenkripsi di @PhantomGen3_bot.</span></li>
+<li class="card" style="border-radius:16px;padding:18px 22px;display:flex;gap:16px"><b style="font-size:22px;color:#0B8A5A">04</b><span style="font-size:17px;line-height:1.5">Pantau dari Telegram. AI Agent jalan 24/7 di VPS kami.</span></li>
+</ol></div></section>
 
-<section id="faq" style="border-top:1px solid #161F1B">
-<div style="max-width:860px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,5vw,48px)">
-<div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34D399;letter-spacing:1.5px;margin-bottom:10px">FAQ</div>
-<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 28px">Pertanyaan yang sering muncul</h2>
-<div style="display:grid;gap:10px">
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Apakah profit dijamin?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Tidak. AI Agent bisa dan akan mengalami loss, termasuk loss beruntun. Yang kami jamin adalah aturan yang sama setiap hari dan catatan terbuka untuk setiap trade.</p></details>
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Berapa modal minimum?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Kami sarankan $50 (5.000 USC) di akun cent. Di bawah itu, lot sering terlalu kecil untuk partial 50% di 1R.</p></details>
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Kenapa harus akun cent?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Di akun standard, lot terkecil emas sudah sekitar $1 per pergerakan $1. Dengan modal kecil, satu trade bisa memakan puluhan persen modal. Akun cent membuat risiko per trade tetap sesuai pengaturan Anda.</p></details>
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Apakah password MT5 saya aman?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Password MT5 Anda isi sendiri lewat tombol 🔐 di bot @PhantomGen3_bot. Password dienkripsi di HP Anda sebelum dikirim; Telegram, website dan admin hanya melihat teks acak, dan hanya server Phantom yang bisa membukanya. Password disimpan terenkripsi di VPS dan tidak ditulis di log. Password MT5 hanya untuk trading; penarikan dana tetap lewat portal Vantage, dan login portal tidak pernah kami minta. Anda bisa menggantinya kapan saja lewat tombol yang sama.</p></details>
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Bisa berhenti kapan saja?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Bisa. Kirim /pause untuk menghentikan entry baru, atau minta admin melepas akun Anda dari agent. Dana tetap di akun Vantage Anda sendiri.</p></details>
-<details style="background:#0E1412;border:1px solid #1E2A25;border-radius:14px;padding:4px 20px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:500">Bisa pakai broker lain?<span class="fq-plus" style="color:#34D399;font-size:22px;transition:transform .2s">+</span></summary><p style="color:#9BA7A1;margin:0 0 16px;font-size:15px">Untuk saat ini hanya Vantage akun cent, karena aturan agent diuji pada data dan kondisi broker tersebut.</p></details>
-</div>
-</div>
-</section>
+<section id="harga" style="padding:80px 0"><div class="wrap" style="display:flex;flex-direction:column;gap:32px;align-items:center">
+<h2 class="h2" style="text-align:center">Coba sebulan dulu, gratis.</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;width:100%;max-width:900px">
+<div style="border:2px solid #1FDB8F;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span class="kicker">BETA · BULAN PERTAMA</span><p style="font-size:44px;font-weight:800;color:#0A3B2A">Gratis</p>
+<p class="muted" style="font-size:16px;line-height:1.55">Untuk akun yang dibuka lewat link partner. VPS dan AI Agent 24/7, kartu Telegram, kontrol risk/limit/partial/pause.</p>
+<a class="pill go" href="https://t.me/phantomgen3" style="align-self:flex-start;font-size:17px;padding:13px 26px">Ambil slot beta</a></div>
+<div class="cream" style="border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span class="kicker" style="color:#4E6A5E">BULAN BERIKUTNYA</span><p style="font-size:44px;font-weight:800;color:#0A3B2A">Rp 300.000<span style="font-size:18px;font-weight:600;color:#4E6A5E"> /bulan</span></p>
+<p class="muted" style="font-size:16px;line-height:1.55">Semua fitur bulan pertama, update strategi yang sudah teruji. Bayar via transfer, QRIS atau e-wallet. Berhenti kapan saja.</p>
+<a class="pill line" href="https://t.me/phantomgen3_Admin" style="align-self:flex-start;font-weight:700">Chat Admin Phantom</a></div>
+</div></div></section>
 
-<section aria-labelledby="disclaimer-title" style="border-top:1px solid #161F1B;background:#0A0F0D">
-<div style="max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,64px) clamp(20px,5vw,48px)">
-<div style="border:1px solid #1F5C41;background:#0E1412;border-radius:18px;padding:clamp(20px,3vw,32px)">
-<h2 id="disclaimer-title" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:0 0 12px;color:#D3DBD7;display:flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D3DBD7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Peringatan risiko</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 28px;font-size:14px;line-height:1.7;color:#BCC6C1">
-<p style="margin:0">Trading CFD emas (XAUUSD) berisiko tinggi dan dapat menyebabkan kehilangan sebagian atau seluruh modal. Jangan memakai dana yang tidak siap Anda tanggung kehilangannya.</p>
-<p style="margin:0">Hasil masa lalu dan hasil simulasi tidak menjamin hasil di masa depan. Tidak ada jaminan profit dalam bentuk apa pun.</p>
-<p style="margin:0">Risiko per trade, batas loss harian dan pengaturan lain ditentukan oleh penyewa. Penyewa bertanggung jawab penuh atas pengaturan yang dipilih dan hasil akunnya.</p>
-<p style="margin:0">Phantom Gen 3 adalah layanan sewa AI Agent perorangan, bukan badan usaha, bukan pengelola dana, dan bukan penasihat keuangan. Konten di halaman ini bukan ajakan atau nasihat investasi.</p>
-<p style="margin:0">Phantom Gen 3 tidak terafiliasi dengan bot, layanan atau merek lain yang memakai nama serupa.</p>
-</div>
-</div>
-</div>
-</section>
+<section class="mint" id="faq" style="padding:72px 0"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:14px">
+<h2 class="h2" style="text-align:center;padding-bottom:12px">Pertanyaan yang sering muncul</h2>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Apakah profit dijamin?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Tidak. Loss, termasuk loss beruntun, pasti terjadi.</p></details>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Modal minimal berapa?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Disarankan $50 (5.000 USC) di akun Cent. Akun Standard mulai $1.000.</p></details>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Kenapa Cent?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Lot terkecil emas di akun standar kira-kira $1 per gerak $1, jadi akun kecil bisa kehilangan porsi besar dalam satu trade. Cent membuat risiko per trade tetap terukur.</p></details>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Password MT5 saya aman?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Dienkripsi di perangkat Anda sebelum dikirim lewat tombol 🔐 di @PhantomGen3_bot, dan disimpan terenkripsi di VPS. Withdraw hanya lewat portal Vantage, dan login portal tidak pernah diminta.</p></details>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Bisa berhenti kapan saja?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Bisa: /pause, atau minta admin memutus akun. Dana tetap di akun Vantage Anda.</p></details>
+<details class="card" style="border-radius:16px;padding:18px 22px"><summary style="font-size:19px;font-weight:700;cursor:pointer">Broker lain bisa?</summary><p class="muted" style="font-size:16px;line-height:1.55;padding-top:10px">Untuk saat ini hanya Vantage (akun STP).</p></details>
+</div></section>
 
-<footer style="border-top:1px solid #161F1B">
-<div style="max-width:1180px;margin:0 auto;padding:32px clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:#9BA7A1">
-<span style="font-family:'Space Grotesk',sans-serif;font-weight:600;color:#EEF2F0">Phantom <span style="color:#34D399">Gen 3</span></span>
-<div style="display:flex;flex-wrap:wrap;gap:10px 24px">
-<a href="https://t.me/phantomgen3" style="color:#B3BEB9">Channel Telegram @phantomgen3</a>
+<section class="dark" style="padding:80px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
+<h2 style="font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.1">Berhenti menebak.<br>Biarkan AI Agent yang disiplin.</h2>
+<p style="font-size:18px;color:#CFE3DA">Beta gratis 1 bulan · 10 slot · kontrol penuh dari Telegram</p>
+<a class="pill go" href="https://t.me/phantomgen3">Gabung beta gratis</a>
+</section>
+</main>
+<footer class="foot"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:12px"><img src="/emblem.jpg" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover"><span style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#fff">PHANTOM GEN 3</span></div>
+<div class="links"><a href="https://t.me/phantomgen3">Channel @phantomgen3</a><a href="https://t.me/phantomgen3_Admin">Admin Phantom</a><a href="/audit">Audit live</a><a href="/panduan">Panduan sewa</a></div>
 </div>
-<span>© 2026 Phantom Gen 3</span>
-</div>
-</footer>
-</div>
+<p style="font-size:13px;line-height:1.6;color:#9FC4B4;max-width:940px">Peringatan risiko: trading CFD emas (XAUUSD) berisiko tinggi dan bisa menghabiskan sebagian atau seluruh modal. Hasil masa lalu maupun simulasi tidak menjamin hasil ke depan dan tidak ada jaminan profit. Penyewa menentukan sendiri risiko dan batas loss hariannya. Phantom Gen 3 adalah layanan sewa AI Agent perorangan, bukan perusahaan, manajer investasi, penasihat keuangan atau broker; isi situs ini bukan saran investasi, dan tidak berafiliasi dengan bot atau merek bernama mirip. Vantage adalah merek milik pemiliknya.</p>
+<p style="font-size:13px;color:#9FC4B4">© 2026 Phantom Gen 3</p>
+</div></footer>
+<a class="float" href="https://t.me/phantomgen3_Admin">Chat Admin</a>
 <script>
-(function () {
-  "use strict";
-  function $(id) { return document.getElementById(id); }
-  function num(v, d) { return Number(v).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function signed(v, d, s) { if (v === null || v === undefined) return "–"; return (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), d) + (s || ""); }
-  function col(v) { return v > 0 ? "#6FDCA6" : v < 0 ? "#FF9C92" : "#EEF2F0"; }
-  function set(id, t, c) { var e = $(id); if (!e) return; e.textContent = t; if (c) e.style.color = c; }
-  fetch("audit.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var s = d.stats;
-    set("tz-net", signed(s.total_pips, 1), col(s.total_pips));
-    set("tz-r", signed(s.total_r, 2, "R"), col(s.total_r));
-    set("tz-trades", String(s.trades));
-    set("tz-wr", s.win_rate === null ? "–" : num(s.win_rate, 1) + "%");
-    var t = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d.generated_at)).replace(/\./g, ":").replace(",", "");
-    set("tz-upd", "Diperbarui otomatis · " + t + " WIB");
-  }).catch(function () { set("tz-upd", "Data live sedang disiapkan"); });
+(function(){
+  var f=function(v,d,s){if(v==null||isNaN(v))return '–';var t=Math.abs(v).toFixed(d);return (v>0&&s?'+':v<0?'−':'')+t;};
+  fetch('/audit.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
+    var s=a.stats||{};
+    document.getElementById('s-pips').textContent=f(s.total_pips,1,true);
+    document.getElementById('s-r').textContent=f(s.total_r,1,true)+'R';
+    document.getElementById('s-n').textContent=s.trades!=null?s.trades:'–';
+    document.getElementById('s-wr').textContent=s.win_rate!=null?Math.round(s.win_rate)+'%':'–';
+    var d=a.since?new Date(a.since.length<=16?a.since+':00+07:00':a.since):null;
+    var B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    document.getElementById('s-note').textContent=(d?'Sejak '+d.getDate()+' '+B[d.getMonth()]+' '+d.getFullYear()+' · ':'')+'100% algo trading · BE (sudah TP1) dihitung menang';
+  }).catch(function(){document.getElementById('s-note').textContent='Data live belum bisa dimuat. Coba muat ulang halaman.';});
 })();
 </script>
 </body>
