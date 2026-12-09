@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
+section[id]{scroll-margin-top:110px}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif;color:#0B2E22;background:#fff;-webkit-font-smoothing:antialiased}
 a{color:#0B6B47}a:hover{color:#064A31}
@@ -34,9 +35,47 @@ header.top{background:#fff;border-bottom:1px solid #E3ECE8;position:sticky;top:0
 .top-cta{display:flex;align-items:center;gap:22px}
 .top-cta .admin{font-size:14px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:#0A3B2A}
 .btn-dark{background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.1em;padding:10px 18px;border-radius:8px}
-nav.menu{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:14px;font-weight:700;letter-spacing:.14em}
+nav.menu>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;font-size:14px;font-weight:700;letter-spacing:.14em}
 nav.menu a{text-decoration:none;color:#0A3B2A}
 nav.menu a.on{color:#0B8A5A;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.dd{position:relative}.dd-h{display:flex;align-items:center;gap:4px}
+.dd-b{background:none;border:0;padding:4px;color:#0A3B2A;cursor:pointer;display:flex;transition:transform .25s}
+.dd.open .dd-b{transform:rotate(180deg)}
+.sub{list-style:none;margin:0;padding:10px 0;position:absolute;left:-14px;top:100%;min-width:250px;background:#fff;border:1px solid #E3ECE8;border-radius:14px;box-shadow:0 14px 34px rgba(10,59,42,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:40}
+.sub a{display:block;padding:10px 18px;font-size:14px;font-weight:600;letter-spacing:.02em;color:#0A3B2A}.sub a:hover{background:#EEF7F3}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{opacity:1;visibility:visible;transform:none}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer;width:46px;height:46px;flex-direction:column;justify-content:center;gap:6px}
+.burger span{display:block;height:2.5px;width:30px;background:#0A3B2A;border-radius:2px;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}.burger[aria-expanded="true"] span:nth-child(2){opacity:0}.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.show-sm{display:none!important}
+.bar{position:relative;overflow:hidden;height:42px;padding:0}.bar-track p{position:absolute;inset:0;display:block;text-align:center;line-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;margin:0;opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s}
+.bar-track p.on{opacity:1;transform:none}.bar-track p.out{opacity:0;transform:translateY(-100%)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.zoom{transform:scale(.92)}.rv.left{transform:translateX(-40px)}.rv.right{transform:translateX(40px)}
+.rv.in{opacity:1;transform:none}
+.hero-in>*{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}
+.hero-img{animation:heroImg 1.2s cubic-bezier(.2,.7,.2,1) .2s both,float 6s ease-in-out 1.4s infinite}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes heroImg{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;transform:none;transition:none}.hero-in>*,.hero-img{animation:none}.bar-track p{transition:none}}
+@media (max-width:900px){
+ header.top .wrap{padding-top:10px;padding-bottom:10px;gap:0}
+ .top-row{display:grid;grid-template-columns:46px 1fr 46px;align-items:center}
+ .burger{display:flex}.brand{justify-self:center}.top-cta{justify-self:end;gap:0}
+ .hide-md{display:none!important}
+ nav.menu{max-height:0;overflow:hidden;transition:max-height .45s ease}
+ nav.menu.open{max-height:85vh;overflow-y:auto}
+ nav.menu>ul{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:8px 0 16px}
+ nav.menu>ul>li>a,nav.menu .dd-h{padding:13px 0;font-size:15px;letter-spacing:.16em}
+ nav.menu>ul>li>a{display:block}
+ .dd-h{justify-content:flex-start;gap:8px}.dd-b{padding:6px}
+ .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:2px solid #DDF6EA;border-radius:0;margin-left:2px;padding:0;max-height:0;overflow:hidden;transition:max-height .35s ease;min-width:0}
+ .dd:hover .sub,.dd:focus-within .sub{max-height:0}.dd.open .sub{max-height:400px}
+ .sub a{padding:10px 16px;font-size:15px}
+ .show-sm{display:block!important}.m-cta{padding:10px 0 6px}nav.menu>ul>li.m-cta>a.btn-dark{display:inline-block;padding:13px 22px;color:#fff}
+ .m-x a{display:flex!important;align-items:center;gap:10px;padding:11px 0;font-size:14px;letter-spacing:.14em}
+}
 .pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;padding:15px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
 .pill.go{background:#1FDB8F;color:#03140C!important}.pill.go:hover{background:#3BE7A1}
 .pill.ghost{border-color:#fff;color:#fff!important}
@@ -56,30 +95,47 @@ footer.foot{background:#0A3B2A;color:#CFE3DA;padding:48px 0 32px}
 footer.foot .links{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
 footer.foot a{color:#fff}
 .float{position:fixed;left:16px;bottom:16px;z-index:30;background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-@media (max-width:760px){header.top{position:static}.brand b{font-size:17px;letter-spacing:.14em}.brand small{display:none}.brand img{width:38px;height:38px}.btn-dark{font-size:12px;padding:9px 12px}.wrap{padding:0 20px}.hide-sm{display:none!important}.h2{font-size:30px}nav.menu{gap:8px 18px;font-size:12px}.pill{font-size:16px;padding:13px 22px}.wave{height:60px}}
+@media (max-width:760px){.brand b{font-size:19px;letter-spacing:.2em}.brand small{display:none}.brand img{width:36px;height:36px}.wrap{padding:0 20px}.hide-sm{display:none!important}.h2{font-size:30px}.bar{font-size:13px}.pill{font-size:16px;padding:13px 22px}.wave{height:60px}}
 </style>
 </head>
 <body>
-<div class="bar">Beta gratis 1 bulan untuk akun lewat link partner · 10 slot · <a href="https://t.me/phantomgen3">Ambil slot</a></div>
-<header class="top"><div class="wrap">
+<div class="bar" aria-live="polite"><div class="bar-track">
+<p class="on">Beta gratis 1 bulan · 10 slot · <a href="https://t.me/phantomgen3">Ambil slot</a></p>
+<p>Setiap trade tercatat terbuka · <a href="/audit">Lihat audit</a></p>
+<p>AI Agent jalan 24 jam di VPS · <a href="/panduan">Cara mulai</a></p>
+</div></div>
+<header class="top" id="top-hdr"><div class="wrap">
 <div class="top-row">
+<button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 <a class="brand" href="/"><img src="/emblem.jpg" alt="Logo Phantom Gen 3"><b>PHANTOM</b><small>GEN 3</small></a>
-<div class="top-cta"><a class="admin hide-sm" href="https://t.me/phantomgen3_Admin">CHAT ADMIN</a><a class="btn-dark" href="https://t.me/phantomgen3">GABUNG BETA</a></div>
+<div class="top-cta"><a class="admin hide-md" href="https://t.me/phantomgen3_Admin">CHAT ADMIN</a><a class="btn-dark hide-sm" href="https://t.me/phantomgen3">GABUNG BETA</a>
+<a class="tg-ico show-sm" href="https://t.me/phantomgen3" aria-label="Channel Telegram @phantomgen3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A3B2A" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.8 10.9c-.9.4-.9 1.6.1 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.7-2.6 4.9 3.6c.6.4 1.4.1 1.6-.6l3-15.2c.2-.8-.6-1.4-1.3-1.1z"/><path d="M7.6 14.3l10.6-7.1-8 8.3"/></svg></a></div>
 </div>
-<nav class="menu" aria-label="Menu utama">
-<a href="/" class="on" aria-current="page">BERANDA</a><a href="/audit">HASIL LIVE</a><a href="/panduan">PANDUAN SEWA</a><a href="/#harga">HARGA</a><a href="/#faq">FAQ</a>
-</nav>
+<nav class="menu" id="mnav" aria-label="Menu utama"><ul>
+<li><a href="/" class="on" aria-current="page">BERANDA</a></li>
+<li class="dd"><div class="dd-h"><a href="/audit">HASIL LIVE</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Hasil live"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/audit">Audit live</a></li><li><a href="/audit#statistik">Statistik lengkap</a></li><li><a href="/audit#kurva">Kurva hasil</a></li><li><a href="/audit#riwayat">Riwayat trade</a></li><li><a href="/audit.json">Data mentah (audit.json)</a></li></ul></li>
+<li class="dd"><div class="dd-h"><a href="/#cara-kerja">TEKNOLOGI</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Teknologi"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/#cara-kerja">Zone Strike</a></li><li><a href="/#cara-kerja">Liquidity Raid (segera)</a></li><li><a href="/#cara-kerja">News Guard</a></li><li><a href="/#cara-kerja">AI Deep Reflection</a></li><li><a href="/#teknologi">Kenapa Phantom berbeda</a></li></ul></li>
+<li class="dd"><div class="dd-h"><a href="/panduan">PANDUAN SEWA</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Panduan sewa"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/panduan#apa">Apa itu Phantom Gen 3</a></li><li><a href="/panduan#cara-kerja">Cara kerja</a></li><li><a href="/panduan#syarat">Syarat &amp; biaya</a></li><li><a href="/panduan#langkah">Mulai dalam 7 langkah</a></li><li><a href="/panduan#setelah">Setelah aktif</a></li><li><a href="/panduan#tanya">Pertanyaan umum</a></li></ul></li>
+<li><a href="/#harga">HARGA</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li class="show-sm m-cta"><a class="btn-dark" href="https://t.me/phantomgen3">GABUNG BETA</a></li>
+<li class="show-sm m-x"><a href="https://t.me/phantomgen3_Admin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>CHAT ADMIN</a></li>
+<li class="show-sm m-x"><a href="https://t.me/phantomgen3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l16-7-4 17-4-6z" stroke-linejoin="round"/></svg>CHANNEL @PHANTOMGEN3</a></li>
+</ul></nav>
 </div></header>
 <main>
 
 <section class="dark" id="top"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding-top:56px;padding-bottom:40px">
-<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
+<div class="hero-in" style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
 <p class="eyebrow">XAUUSD · LIVE DI AKUN REAL · 24 JAM DI VPS</p>
 <h1 style="font-size:clamp(40px,5.2vw,62px);line-height:1.05;font-weight:800">Trading emas yang lebih disiplin</h1>
 <p style="font-size:21px;line-height:1.45;color:#D5E2DC;max-width:520px">Delapan lapis kecerdasan membaca struktur, makro dan berita, lalu menjelaskan setiap entry lewat Telegram.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:6px"><a class="pill go" href="https://t.me/phantomgen3">Gabung beta gratis</a><a class="pill ghost" href="/audit"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Lihat hasil live</a></div>
 </div>
-<div style="flex:1 1 400px;display:flex;justify-content:center"><img src="/emblem.jpg" alt="Phantom Gen 3" style="width:100%;max-width:500px;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 71%);mask-image:radial-gradient(circle,#000 56%,transparent 71%)"></div>
+<div data-norv style="flex:1 1 400px;display:flex;justify-content:center"><img class="hero-img" src="/emblem.jpg" alt="Phantom Gen 3" style="width:100%;max-width:500px;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 71%);mask-image:radial-gradient(circle,#000 56%,transparent 71%)"></div>
 </div></section>
 
 <section style="padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
@@ -194,13 +250,38 @@ footer.foot a{color:#fff}
 <a class="float" href="https://t.me/phantomgen3_Admin">Chat Admin</a>
 <script>
 (function(){
+  var bt=document.getElementById('burger'),nav=document.getElementById('mnav');
+  if(bt)bt.addEventListener('click',function(){var o=bt.getAttribute('aria-expanded')!=='true';bt.setAttribute('aria-expanded',String(o));bt.setAttribute('aria-label',o?'Tutup menu':'Buka menu');nav.classList.toggle('open',o);});
+  document.querySelectorAll('.dd-b').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var li=b.closest('.dd'),o=!li.classList.contains('open');
+    document.querySelectorAll('.dd.open').forEach(function(x){if(x!==li){x.classList.remove('open');x.querySelector('.dd-b').setAttribute('aria-expanded','false');}});
+    li.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});});
+  nav&&nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(bt&&bt.getAttribute('aria-expanded')==='true')bt.click();});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(function(x){if(window.innerWidth>900){x.classList.remove('open');x.querySelector('.dd-b').setAttribute('aria-expanded','false');}});});
+  var ps=document.querySelectorAll('.bar-track p'),i=0;
+  if(ps.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var cur=ps[i];cur.classList.remove('on');cur.classList.add('out');i=(i+1)%ps.length;var nx=ps[i];nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');setTimeout(function(){cur.classList.remove('out');},600);},4500);
+  if(!('IntersectionObserver' in window))return;
+  var sel='main section:not(.no-rv) .wrap>*:not(.grid):not(ol):not([data-norv]), main section .grid>*, main section ol>li, main section>h2, main section>p, main section>a, main section>div:not(.wrap)';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero-in')&&!e.closest('[data-norv]')&&!e.classList.contains('hero-img')&&e.tagName!=='svg';});
+  els.forEach(function(e){var p=e.parentElement,idx=[].indexOf.call(p.children,e);e.classList.add('rv');if(e.tagName==='IMG')e.classList.add('zoom');e.style.transitionDelay=Math.min(idx,6)*90+'ms';});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e);});
+  var cnt=document.querySelectorAll('[data-count]');
+  window.phantomCount=function(el,txt){var m=String(txt).match(/^([^\d−-]*)([−-]?)([\d.,]+)(.*)$/);if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;return;}
+    var neg=m[2],raw=m[3].replace(/,/g,''),dec=(raw.split('.')[1]||'').length,end=parseFloat(raw),t0=null;
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100),v=end*(1-Math.pow(1-k,3));el.textContent=m[1]+neg+v.toFixed(dec)+m[4];if(k<1)requestAnimationFrame(step);}
+    var ob=new IntersectionObserver(function(en){if(en[0].isIntersecting){ob.disconnect();requestAnimationFrame(step);}},{threshold:.3});ob.observe(el);};
+})();
+</script>
+<script>
+(function(){
   var f=function(v,d,s){if(v==null||isNaN(v))return '–';var t=Math.abs(v).toFixed(d);return (v>0&&s?'+':v<0?'−':'')+t;};
   fetch('/audit.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
     var s=a.stats||{};
-    document.getElementById('s-pips').textContent=f(s.total_pips,1,true);
-    document.getElementById('s-r').textContent=f(s.total_r,1,true)+'R';
-    document.getElementById('s-n').textContent=s.trades!=null?s.trades:'–';
-    document.getElementById('s-wr').textContent=s.win_rate!=null?Math.round(s.win_rate)+'%':'–';
+    var C=window.phantomCount||function(e,t){e.textContent=t;};
+    C(document.getElementById('s-pips'),f(s.total_pips,1,true));
+    C(document.getElementById('s-r'),f(s.total_r,1,true)+'R');
+    C(document.getElementById('s-n'),s.trades!=null?String(s.trades):'–');
+    C(document.getElementById('s-wr'),s.win_rate!=null?Math.round(s.win_rate)+'%':'–');
     var d=a.since?new Date(a.since.length<=16?a.since+':00+07:00':a.since):null;
     var B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     document.getElementById('s-note').textContent=(d?'Sejak '+d.getDate()+' '+B[d.getMonth()]+' '+d.getFullYear()+' · ':'')+'100% algo trading · BE (sudah TP1) dihitung menang';
