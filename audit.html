@@ -118,6 +118,8 @@ footer.foot a{color:#fff}
 .badge{font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .b-win{background:#DDF6EA;color:#0B6B47}.b-be{background:#E8ECEA;color:#3F5A4F}.b-loss{background:#F8E4E1;color:#8A2A1F}
 .pos{color:#0B6B47}.neg{color:#8A2A1F}
+.b-uji{background:#FFF1C7;color:#7A5A00;margin-left:6px}
+.uji-note{background:#FFF8E6;border:1px solid #F1D9A0;border-radius:12px;padding:10px 14px;font-size:14px!important;color:#5A4410}
 .body{border-top:1px solid #E3ECE8;padding:22px;display:flex;flex-wrap:wrap;gap:24px;background:#FBFCFB}
 .body h4{margin:0;font-size:14px;font-weight:800;letter-spacing:.1em;color:#0B8A5A}
 .body p{font-size:16px;line-height:1.6}
@@ -162,9 +164,9 @@ footer.foot a{color:#fff}
 
 <section class="dark"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:56px;padding-bottom:24px">
 <div class="hero-in" style="flex:1 1 520px;display:flex;flex-direction:column;gap:18px">
-<p class="eyebrow">AUDIT LIVE · AKUN REAL · 100% ALGO TRADING</p>
+<p class="eyebrow">AUDIT · ZONE STRIKE + AI SMC · 100% ALGO TRADING</p>
 <h1 style="font-size:clamp(36px,4.4vw,54px);line-height:1.08;font-weight:800">Setiap trade AI Agent tercatat, lengkap dengan alasannya.</h1>
-<p style="font-size:19px;line-height:1.5;color:#D5E2DC;max-width:620px">Data dikirim langsung oleh AI Agent: hanya trade Phantom yang sudah tutup, menang, BE maupun kalah. Trade manual, deposit dan withdraw tidak dihitung. Klik sebuah trade untuk melihat alasan entry, SL, TP dan perjalanan posisinya.</p>
+<p style="font-size:19px;line-height:1.5;color:#D5E2DC;max-width:620px">Data dikirim langsung oleh AI Agent: hanya trade Phantom yang sudah tutup, menang, BE maupun kalah. Trade manual, deposit dan withdraw tidak dihitung. Trade bertanda <b style="color:#F5D36B">UJI</b> adalah hasil uji Revisi 1.6 sebelum periode live: simulasi aturan AI Agent live pada data harga historis, bukan trade akun. Klik sebuah trade untuk melihat alasannya.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px;color:#9FB4AB">
 <span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#1FDB8F"></span><span id="since">Memuat data live…</span></span>
 <span>·</span><span id="open"></span><span>·</span><a href="/audit.json" style="color:#5EF0B0">Data mentah (audit.json)</a></div>
@@ -190,7 +192,7 @@ footer.foot a{color:#fff}
 </div>
 <div class="card" style="border-radius:24px;padding:24px 24px 16px">
 <div id="curve" style="min-height:200px"></div>
-<p style="font-size:13px;color:#4E6A5E;padding-top:8px">Setiap titik = satu trade yang sudah tutup. Garis putus-putus = titik awal 0.</p>
+<p style="font-size:13px;color:#4E6A5E;padding-top:8px">Setiap titik = satu trade yang sudah tutup. Area kuning = hasil uji, sesudahnya = live. Garis putus-putus = titik awal 0.</p>
 </div></div></section>
 
 <section id="riwayat" style="padding:64px 0;scroll-margin-top:120px"><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
@@ -216,6 +218,7 @@ footer.foot a{color:#fff}
 <div class="card" style="border-radius:16px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">10 point = 1 pip</h3><p class="muted" style="font-size:15px;line-height:1.5">Contoh: 3800.00 → 3800.10 = 1 pip.</p></div>
 <div class="card" style="border-radius:16px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">Pips</h3><p class="muted" style="font-size:15px;line-height:1.5">Gerak harga entry ke exit, ditimbang lot saat separuh posisi tutup di TP1, sebelum biaya.</p></div>
 <div class="card" style="border-radius:16px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">R</h3><p class="muted" style="font-size:15px;line-height:1.5">Hasil bersih dibagi risiko awal trade, sesudah spread, komisi dan swap.</p></div>
+<div class="card" style="border-radius:16px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">Tanda UJI</h3><p class="muted" style="font-size:15px;line-height:1.5">Hasil uji Zone Strike + AI SMC sebelum periode live, dengan aturan yang sama: satu posisi, lock 6 loss, News Guard, partial di TP1. Simulasi tanpa slippage, makro tidak tersedia, bukan trade akun.</p></div>
 <div class="card" style="border-radius:16px;padding:20px"><h3 style="font-size:18px;font-weight:700;padding-bottom:6px">Posisi terbuka</h3><p class="muted" style="font-size:15px;line-height:1.5">Detailnya baru tampil setelah posisi tutup.</p></div>
 </div></section>
 </main>
@@ -297,18 +300,22 @@ footer.foot a{color:#fff}
       svg.appendChild(s('line',{x1:X0,y1:y,x2:X1,y2:y,stroke:z?'#9FB4AB':'#E3ECE8','stroke-dasharray':z?'5 5':''}));
       svg.appendChild(s('text',{x:X0-12*F,y:y+5*F,'text-anchor':'end','font-size':14*F,fill:'#4E6A5E'},(v>0?'+':v<0?'−':'')+Math.abs(+v.toFixed(2))+suf));}
     var seen={};
-    c.forEach(function(p,i){var d=wib(p.t),k=d.getUTCFullYear()+'-'+d.getUTCMonth()+'-'+d.getUTCDate();if(seen[k])return;seen[k]=1;var x=xs(i+1);
+    var byMonth=c.length>40;c.forEach(function(p,i){var d=wib(p.t),k=byMonth?(d.getUTCFullYear()+'-'+d.getUTCMonth()):(d.getUTCFullYear()+'-'+d.getUTCMonth()+'-'+d.getUTCDate());if(seen[k])return;seen[k]=1;var x=xs(i+1);
       svg.appendChild(s('line',{x1:x,y1:Y1,x2:x,y2:Y0,stroke:'#F0F4F2'}));
-      svg.appendChild(s('text',{x:x,y:Y0+28*F,'text-anchor':'middle','font-size':14*F,fill:'#4E6A5E'},d.getUTCDate()+' '+B[d.getUTCMonth()]));});
+      svg.appendChild(s('text',{x:x,y:Y0+28*F,'text-anchor':'middle','font-size':14*F,fill:'#4E6A5E'},byMonth?B[d.getUTCMonth()]:(d.getUTCDate()+' '+B[d.getUTCMonth()])));});
+    var nu=0;c.forEach(function(p){if(p.uji)nu++;});
+    if(nu>0){svg.appendChild(s('rect',{x:xs(0),y:Y1,width:Math.max(0,xs(nu)-xs(0)),height:Y0-Y1,fill:'#FFF4D6',opacity:.75}));
+      svg.appendChild(s('text',{x:xs(0)+10*F,y:Y0-10*F,'font-size':13*F,'font-weight':700,fill:'#8A6A12'},'HASIL UJI'));
+      if(nu<c.length)svg.appendChild(s('text',{x:xs(nu)+10*F,y:Y0-10*F,'font-size':13*F,'font-weight':700,fill:'#0B6B47'},'LIVE'));}
     var line=pts.map(function(v,i){return xs(i).toFixed(1)+','+ys(v).toFixed(1);}).join(' ');
     var base=ys(Math.max(lo,Math.min(hi,0)));
     svg.appendChild(s('polygon',{points:xs(0)+','+base+' '+line+' '+xs(pts.length-1)+','+base,fill:'#DDF6EA',opacity:.7}));
     var pl=s('polyline',{points:line,fill:'none',stroke:'#0B8A5A','stroke-width':3*F,'stroke-linejoin':'round',pathLength:1000,'stroke-dasharray':1000,'stroke-dashoffset':1000,style:'transition:stroke-dashoffset 1.6s ease'});svg.appendChild(pl);
     setTimeout(function(){var ob=new IntersectionObserver(function(en){if(en[0].isIntersecting){ob.disconnect();pl.setAttribute('stroke-dashoffset',0);}},{threshold:.2});ob.observe(box);},30);
-    if(pts.length<=120)pts.forEach(function(v,i){if(i)svg.appendChild(s('circle',{cx:xs(i),cy:ys(v),r:4*F,fill:'#fff',stroke:'#0B8A5A','stroke-width':2*F}));});
+    if(pts.length<=60)pts.forEach(function(v,i){if(i)svg.appendChild(s('circle',{cx:xs(i),cy:ys(v),r:4*F,fill:'#fff',stroke:'#0B8A5A','stroke-width':2*F}));});
     var pk=0;pts.forEach(function(v,i){if(v>pts[pk])pk=i;});
     var dg=unit==='r'?2:1;
-    if(pk>0&&pk<pts.length-1){svg.appendChild(s('circle',{cx:xs(pk),cy:ys(pts[pk]),r:6*F,fill:'#0B8A5A'}));svg.appendChild(s('text',{x:xs(pk),y:ys(pts[pk])-14*F,'text-anchor':'middle','font-size':14*F,'font-weight':700,fill:'#0A3B2A'},'puncak '+num(pts[pk],dg,true)+suf));}
+    if(pk>0&&pk<pts.length-1){svg.appendChild(s('circle',{cx:xs(pk),cy:ys(pts[pk]),r:6*F,fill:'#0B8A5A'}));var pa=xs(pk)>X1-110*F?'end':(xs(pk)<X0+110*F?'start':'middle');svg.appendChild(s('text',{x:xs(pk),y:ys(pts[pk])-14*F,'text-anchor':pa,'font-size':14*F,'font-weight':700,fill:'#0A3B2A'},'puncak '+num(pts[pk],dg,true)+suf));}
     var L=pts.length-1;svg.appendChild(s('circle',{cx:xs(L),cy:ys(pts[L]),r:7*F,fill:'#0A3B2A'}));
     var below=L>0&&pts[L-1]>pts[L];svg.appendChild(s('text',{x:xs(L)-12*F,y:ys(pts[L])+(below?28*F:-14*F),'text-anchor':'end','font-size':15*F,'font-weight':800,fill:'#0A3B2A'},'sekarang '+num(pts[L],dg,true)+suf));
     svg.appendChild(s('text',{x:X0-60*(F-1),y:16*F,'text-anchor':'start','font-size':13*F,'font-weight':700,fill:'#4E6A5E'},unit==='r'?'R kumulatif':'pips kumulatif'));
@@ -322,10 +329,11 @@ footer.foot a{color:#fff}
     d.appendChild(el('summary',null,[
       el('span',{cls:'when',text:fmt(t.entry_time)}),el('span',{cls:'strat',text:t.name||'Zone Strike'}),el('span',{cls:'side',text:t.side}),
       el('span',{cls:'px',text:(+t.entry).toFixed(2)+' → '+(t.exit!=null?(+t.exit).toFixed(2):'–')}),
-      el('span',{cls:'res'},[el('span',{cls:'badge b-'+k,text:LABEL[t.outcome]||(k==='win'?'Menang':k==='be'?'BE':'Kalah')})]),
+      el('span',{cls:'res'},[el('span',{cls:'badge b-'+k,text:LABEL[t.outcome]||(k==='win'?'Menang':k==='be'?'BE':'Kalah')}),t.uji?el('span',{cls:'badge b-uji',text:'UJI'}):null]),
       el('b',{cls:'pips '+cls,text:num(t.pips,1,true)+' pips'}),el('b',{cls:'rr '+cls,text:num(t.r,2,true)+'R'}),
       el('span',{cls:'more'},[el('span',{cls:'o',text:'Detail ▾'}),el('span',{cls:'c',text:'Tutup ▴'})])]));
     var left=el('div',{style:'flex:1 1 380px;display:flex;flex-direction:column;gap:16px'});
+    if(t.uji)left.appendChild(el('p',{cls:'uji-note',text:'Trade hasil uji: simulasi dengan aturan AI Agent live pada data harga historis, bukan trade akun.'}));
     if(t.reason)left.appendChild(el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('h4',{text:'ALASAN ENTRY'}),el('p',{text:t.reason})]));
     if(t.result_text)left.appendChild(el('div',{style:'display:flex;flex-direction:column;gap:6px'},[el('h4',{text:'HASIL'}),el('p',{text:t.result_text})]));
     if(t.macro&&t.macro.length){var ul=el('ul',{cls:'mac'});t.macro.forEach(function(m){ul.appendChild(el('li',{text:m}));});
@@ -360,13 +368,38 @@ footer.foot a{color:#fff}
   var lastSm=null;window.addEventListener('resize',function(){var sm=$('curve').clientWidth<640;if(data&&sm!==lastSm){lastSm=sm;curve();}});
   $('moreBtn').addEventListener('click',function(){shown+=10;list();});
 
-  fetch('/audit.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
-    data=a;var s=a.stats||{};
+  function stats(tr){
+    var n=tr.length,w=0,l=0,be=0,tp=0,tr_=0,gwR=0,glR=0,wp=[],lp=[],cum=0,pk=0,dd=0,run=0,mx=0,dur=[];
+    tr.slice().sort(function(a,b){return a.entry_time<b.entry_time?-1:1;}).forEach(function(t){var k=kind(t.outcome);
+      if(k==='win')w++;else if(k==='be')be++;else l++;
+      tp+=+t.pips||0;tr_+=+t.r||0;if(t.r>0)gwR+=t.r;else glR-=t.r;
+      if(k==='loss'){lp.push(+t.pips);run++;mx=Math.max(mx,run);}else{wp.push(+t.pips);run=0;}
+      cum+=+t.pips||0;pk=Math.max(pk,cum);dd=Math.max(dd,pk-cum);if(t.duration_min!=null)dur.push(+t.duration_min);});
+    var avg=function(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;};
+    return {trades:n,wins:w,losses:l,be:be,win_rate:n?(w+be)/n*100:null,total_pips:tp,total_r:tr_,profit_factor:glR?gwR/glR:null,
+      avg_win_pips:avg(wp),avg_loss_pips:avg(lp),expectancy_pips:n?tp/n:null,max_dd_pips:dd,avg_duration_min:avg(dur),max_loss_streak:mx};
+  }
+  function dlabel(d){return d.getUTCDate()+' '+B[d.getUTCMonth()]+' '+d.getUTCFullYear();}
+  Promise.all([
+    fetch('/audit.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),
+    fetch('/audit_uji.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{trades:[]};}).catch(function(){return {trades:[]};})
+  ]).then(function(res2){
+    var a=res2[0],u=res2[1]||{trades:[]};
+    var since=a.since?new Date(a.since.length<=16?a.since+':00+07:00':a.since):null;
+    var uji=(u.trades||[]).filter(function(t){return !since||new Date(t.entry_time)<since;});
+    var live=(a.trades||[]).slice();
+    var all=uji.concat(live).sort(function(x,y){return new Date(y.entry_time)-new Date(x.entry_time);});
+    var asc=all.slice().reverse(),cp=0,cr=0;
+    data={trades:all,curve:asc.map(function(t){cp+=+t.pips||0;cr+=+t.r||0;return {t:t.closed_time||t.entry_time,pips:+cp.toFixed(1),r:+cr.toFixed(2),uji:!!t.uji};})};
+    var s=stats(all);
     C($('h-r'),num(s.total_r,2,true)+'R');C($('h-wr'),s.win_rate!=null?Math.round(s.win_rate)+'%':'–');
-    C($('h-n'),s.trades!=null?String(s.trades):'–');C($('h-pf'),num(s.profit_factor,2));
-    if(a.since){var d=new Date(a.since.length<=16?a.since+':00+07:00':a.since);d=new Date(d.getTime()+7*3600e3);
-      $('since').textContent='Track record sejak '+d.getUTCDate()+' '+B[d.getUTCMonth()]+' '+d.getUTCFullYear();}
-    $('open').textContent='Posisi berjalan: '+(a.open_positions||0);
+    C($('h-n'),String(s.trades));C($('h-pf'),num(s.profit_factor,2));
+    var first=all.length?wib(asc[0].entry_time):null;
+    var txt=first?('Sejak '+dlabel(first)):'';
+    if(uji.length&&since){var sd=new Date(since.getTime()+7*3600e3),ld=new Date(sd.getTime()-864e5);
+      txt+=' · hasil uji s/d '+ld.getUTCDate()+' '+B[ld.getUTCMonth()]+', live sejak '+sd.getUTCDate()+' '+B[sd.getUTCMonth()];}
+    $('since').textContent=txt||'Belum ada data';
+    $('open').textContent=uji.length+' trade uji + '+live.length+' trade live · posisi berjalan: '+(a.open_positions||0);
     tiles(s);curve();list();
   }).catch(function(){$('since').textContent='Data live belum bisa dimuat. Coba muat ulang halaman.';});
 })();
