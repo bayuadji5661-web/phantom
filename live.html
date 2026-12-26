@@ -3,22 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Agent Phantom Gen 3 sedang bekerja</title>
-<meta name="description" content="Kantor AI Agent Phantom Gen 3: lihat apa yang sedang dikerjakan AI Agent saat ini.">
-<meta name="robots" content="noindex">
+<title>AI Agent Phantom Gen 3 sedang bekerja · LIVE</title>
+<meta name="description" content="Kantor AI Agent Phantom Gen 3: lihat apa yang sedang dikerjakan AI Agent saat ini, LIVE 24 jam.">
 <meta name="theme-color" content="#060908">
+<meta property="og:title" content="AI Agent Phantom Gen 3 sedang bekerja · LIVE">
+<meta property="og:description" content="Kantor AI Agent Phantom Gen 3: lihat apa yang sedang dikerjakan AI Agent saat ini, LIVE 24 jam.">
+<meta property="og:image" content="https://phantomgen3.com/og.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" href="/emblem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#060a08;color:#eef4f1}
-body{font:16px/1.55 Figtree,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:1200px;margin:0 auto;padding:22px 24px 40px}
-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #2f5a48}
-h1{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0;flex:1 1 auto}
+*{box-sizing:border-box}
+section[id]{scroll-margin-top:110px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif;color:#0B2E22;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#0B6B47}a:hover{color:#064A31}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.bar{background:#0A3B2A;color:#fff;text-align:center;padding:11px 16px;font-size:15px;font-weight:600}
+.bar a{color:#5EF0B0}
+header.top{background:#fff;border-bottom:1px solid #E3ECE8;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;flex-direction:column;gap:12px;padding-top:16px;padding-bottom:12px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#0A3B2A}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.brand b{font-size:22px;font-weight:800;letter-spacing:.22em}
+.brand small{font-size:13px;font-weight:700;letter-spacing:.18em;color:#6B7F77}
+.top-cta{display:flex;align-items:center;gap:22px}
+.top-cta .admin{font-size:14px;font-weight:700;letter-spacing:.12em;text-decoration:none;color:#0A3B2A}
+.btn-dark{background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.1em;padding:10px 18px;border-radius:8px}
+nav.menu>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;font-size:14px;font-weight:700;letter-spacing:.14em}
+nav.menu a{text-decoration:none;color:#0A3B2A}
+nav.menu a.on{color:#0B8A5A;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.dd{position:relative}.dd-h{display:flex;align-items:center;gap:4px}
+.dd-b{background:none;border:0;padding:4px;color:#0A3B2A;cursor:pointer;display:flex;transition:transform .25s}
+.dd.open .dd-b{transform:rotate(180deg)}
+.sub{list-style:none;margin:0;padding:10px 0;position:absolute;left:-14px;top:100%;min-width:250px;background:#fff;border:1px solid #E3ECE8;border-radius:14px;box-shadow:0 14px 34px rgba(10,59,42,.14);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:40}
+.sub a{display:block;padding:10px 18px;font-size:14px;font-weight:600;letter-spacing:.02em;color:#0A3B2A}.sub a:hover{background:#EEF7F3}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{opacity:1;visibility:visible;transform:none}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer;width:46px;height:46px;flex-direction:column;justify-content:center;gap:6px}
+.burger span{display:block;height:2.5px;width:30px;background:#0A3B2A;border-radius:2px;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}.burger[aria-expanded="true"] span:nth-child(2){opacity:0}.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.show-sm{display:none!important}
+.bar{position:relative;overflow:hidden;height:42px;padding:0}.bar-track p{position:absolute;inset:0;display:block;text-align:center;line-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;margin:0;opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s}
+.bar-track p.on{opacity:1;transform:none}.bar-track p.out{opacity:0;transform:translateY(-100%)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.zoom{transform:scale(.92)}.rv.left{transform:translateX(-40px)}.rv.right{transform:translateX(40px)}
+.rv.in{opacity:1;transform:none}
+.hero-in>*{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}.hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}
+.hero-img{animation:heroImg 1.2s cubic-bezier(.2,.7,.2,1) .2s both,float 6s ease-in-out 1.4s infinite}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes heroImg{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.rv,.rv.in{opacity:1;transform:none;transition:none}.hero-in>*,.hero-img{animation:none}.bar-track p{transition:none}}
+@media (max-width:900px){
+ header.top .wrap{padding-top:10px;padding-bottom:10px;gap:0}
+ .top-row{display:grid;grid-template-columns:46px 1fr 46px;align-items:center}
+ .burger{display:flex}.brand{justify-self:center}.top-cta{justify-self:end;gap:0}
+ .hide-md{display:none!important}
+ nav.menu{max-height:0;overflow:hidden;transition:max-height .45s ease}
+ nav.menu.open{max-height:85vh;overflow-y:auto}
+ nav.menu>ul{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:8px 0 16px}
+ nav.menu>ul>li>a,nav.menu .dd-h{padding:13px 0;font-size:15px;letter-spacing:.16em}
+ nav.menu>ul>li>a{display:block}
+ .dd-h{justify-content:flex-start;gap:8px}.dd-b{padding:6px}
+ .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:2px solid #DDF6EA;border-radius:0;margin-left:2px;padding:0;max-height:0;overflow:hidden;transition:max-height .35s ease;min-width:0}
+ .dd:hover .sub,.dd:focus-within .sub{max-height:0}.dd.open .sub{max-height:400px}
+ .sub a{padding:10px 16px;font-size:15px}
+ .show-sm{display:block!important}.m-cta{padding:10px 0 6px}nav.menu>ul>li.m-cta>a.btn-dark{display:inline-block;padding:13px 22px;color:#fff}
+ .m-x a{display:flex!important;align-items:center;gap:10px;padding:11px 0;font-size:14px;letter-spacing:.14em}
+}
+.pill{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;padding:15px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.pill.go{background:#1FDB8F;color:#03140C!important}.pill.go:hover{background:#3BE7A1}
+.pill.ghost{border-color:#fff;color:#fff!important}
+.pill.line{border-color:#0A3B2A;color:#0A3B2A!important;font-size:17px;padding:12px 26px;font-weight:600}
+.dark{background:#050B08;color:#fff}
+.deep{background:#0A3B2A;color:#fff}
+.mint{background:#EEF7F3}.cream{background:#F4F7F2}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;color:#5EF0B0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.16em;color:#0B8A5A}
+.h2{font-size:40px;font-weight:700;line-height:1.15;color:#0A3B2A}
+.muted{color:#3F5A4F}
+.wave{display:block;width:100%;height:100px}
+.grid{display:grid;gap:22px}
+.card{background:#fff;border-radius:20px}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+footer.foot{background:#0A3B2A;color:#CFE3DA;padding:48px 0 32px}
+footer.foot .links{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
+footer.foot a{color:#fff}
+.float{position:fixed;left:16px;bottom:16px;z-index:30;background:#0A3B2A;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (max-width:760px){.brand b{font-size:19px;letter-spacing:.2em}.brand small{display:none}.brand img{width:36px;height:36px}.wrap{padding:0 20px}.hide-sm{display:none!important}.h2{font-size:30px}.bar{font-size:13px}.pill{font-size:16px;padding:13px 22px}.wave{height:60px}}
+
+.tile{background:#EEF7F3;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.tile .v{font-size:32px;font-weight:800;color:#0A3B2A}.tile .l{font-size:16px;font-weight:700}.tile .s{font-size:13px;color:#4E6A5E}
+.htile{background:#0E1A15;border-radius:20px;padding:22px}.htile .v{font-size:40px;font-weight:800}.htile .l{font-size:15px;color:#9FB4AB}
+.chip{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;border:1.5px solid #0A3B2A;background:#fff;color:#0A3B2A;cursor:pointer}
+.chip[aria-pressed="true"]{background:#0A3B2A;color:#fff}
+.chip.soon{border-style:dashed;border-color:#8FA39A;color:#6B7F77;cursor:default}
+.chip.f{font-size:14px;font-weight:600;padding:8px 14px;border-width:1px}
+.chip.f.win{border-color:#B9E5CF;background:#fff;color:#0B6B47}.chip.f.win[aria-pressed="true"]{background:#0B6B47;color:#fff}
+.chip.f.loss{border-color:#EAC9C3;background:#fff;color:#8A2A1F}.chip.f.loss[aria-pressed="true"]{background:#8A2A1F;color:#fff}
+.chip.f.be{border-color:#CFD8D4;background:#fff;color:#3F5A4F}.chip.f.be[aria-pressed="true"]{background:#3F5A4F;color:#fff}
+.trade{background:#fff;border:1px solid #E3ECE8;border-radius:20px;overflow:hidden}
+.trade summary{cursor:pointer;padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.trade summary:hover{background:#FAFCFB}
+.trade .when{flex:0 0 130px;font-size:15px;font-weight:600}.trade .strat{flex:0 0 100px;font-size:15px;color:#3F5A4F}
+.trade .side{flex:0 0 50px;font-size:15px;font-weight:800}.trade .px{flex:1 1 170px;font-size:15px;color:#3F5A4F}
+.trade .res{flex:0 0 120px}.trade .pips{flex:0 0 150px;text-align:right;font-weight:800;font-size:16px}.trade .rr{flex:0 0 80px;text-align:right;font-weight:800;font-size:16px}
+.trade .more{flex:0 0 auto;font-size:14px;font-weight:700;color:#0B8A5A}
+.trade[open] .more .o{display:none}.trade:not([open]) .more .c{display:none}
+.badge{font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.b-win{background:#DDF6EA;color:#0B6B47}.b-be{background:#E8ECEA;color:#3F5A4F}.b-loss{background:#F8E4E1;color:#8A2A1F}
+.pos{color:#0B6B47}.neg{color:#8A2A1F}
+.b-uji{background:#FFF1C7;color:#7A5A00;margin-left:6px}
+.uji-note{background:#FFF8E6;border:1px solid #F1D9A0;border-radius:12px;padding:10px 14px;font-size:14px!important;color:#5A4410}
+.body{border-top:1px solid #E3ECE8;padding:22px;display:flex;flex-wrap:wrap;gap:24px;background:#FBFCFB}
+.body h4{margin:0;font-size:14px;font-weight:800;letter-spacing:.1em;color:#0B8A5A}
+.body p{font-size:16px;line-height:1.6}
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lv div{background:#F4F7F2;border-radius:12px;padding:10px 12px}.lv span{display:block;font-size:12px;color:#4E6A5E}.lv b{font-size:16px}
+.tl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.tl li{display:flex;gap:12px;align-items:flex-start}.tl i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:4px;background:#0A3B2A}
+.tl small{display:block;font-size:13px;color:#4E6A5E}.tl b{font-size:15px;font-weight:600}
+.mac{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#3F5A4F;display:flex;flex-direction:column;gap:4px}
+@media (max-width:760px){.trade summary{padding:14px 16px;gap:6px 14px}.trade .when{flex-basis:100%}.trade .px{flex-basis:100%}.trade .strat,.trade .side,.trade .res,.trade .pips,.trade .rr{flex:0 0 auto;text-align:left}.trade .more{flex-basis:100%}.body{padding:16px}}
+</style>
+<link rel="stylesheet" href="/baru.css?v=1912a">
+<style id="live-menu">.live-dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 rgba(255,59,59,.6);animation:livep 1.6s infinite;display:inline-block;flex:none}@keyframes livep{0%{box-shadow:0 0 0 0 rgba(255,59,59,.6)}70%{box-shadow:0 0 0 7px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}@media (min-width:1100px){nav.menu>ul{gap:8px 10px!important;font-size:11.5px!important;letter-spacing:.07em!important}.top-cta{gap:10px!important}}.live-promo{background:linear-gradient(135deg,#06110c,#0b2a1d);color:#e8f5ee;padding:44px 0}.live-promo .lp{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}.live-promo .lt{flex:1 1 340px}.live-promo .lk{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 inherit;letter-spacing:.14em;color:#ff6b6b;margin-bottom:12px}.live-promo h2{color:#fff;font-size:clamp(22px,3.2vw,32px);line-height:1.2;margin:0 0 12px}.live-promo p{color:#b9d4c6;margin:0 0 20px;line-height:1.6}.live-promo .lb{display:inline-block;background:#1FDB8F;color:#04130c;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none}.live-promo a.li{flex:1 1 380px;display:block;border-radius:16px;overflow:hidden;border:1px solid #1d4a36;box-shadow:0 14px 34px rgba(0,0,0,.45)}.live-promo img{display:block;width:100%;height:auto}</style>
+<meta name="robots" content="noindex">
+<style id="live-sec">
+.phl-sec *{box-sizing:border-box;min-width:0}
+.phl-sec{background:#060a08;color:#eef4f1}
+
+.phl-sec{font:16px/1.55 Figtree,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.phl{max-width:1200px;margin:0 auto;padding:22px 24px 40px}
+.phl-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.phl-h img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #2f5a48}
+.phl-h h1{color:#fff;font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0;flex:1 1 auto}
 .now{display:flex;align-items:center;gap:12px;font-size:16px;color:#b4bdb9;white-space:nowrap}
 .live{display:flex;align-items:center;gap:8px;color:#f2f5f3;font-weight:700}
 .dot{width:11px;height:11px;border-radius:50%;background:#e0544e;box-shadow:0 0 0 5px rgba(224,84,78,.25);animation:p 1.6s ease-in-out infinite}
@@ -28,38 +152,102 @@ h1{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0;flex:1 1 auto}
 .view{position:relative;aspect-ratio:1152/568;border-radius:18px;overflow:hidden;border:1.5px solid #1f3b30;background:#07110d}
 .view img,.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;transition:opacity .9s ease}
 .view img{object-fit:cover}
-.view iframe{opacity:0}.view .pill{z-index:3}.view.siap iframe{opacity:1}
+.view iframe{opacity:0}.view .lpill{z-index:3}.view.siap iframe{opacity:1}
 .view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,10,8,.5),rgba(5,10,8,0) 18%,rgba(5,10,8,0) 85%,rgba(5,10,8,.45))}
-.pill{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;max-width:calc(100% - 36px);background:rgba(7,14,11,.86);border:1.2px solid #255a45;border-radius:999px;padding:8px 18px 8px 14px;font-weight:600;font-size:17px}
-.pill i{width:10px;height:10px;border-radius:50%;background:#34D399;box-shadow:0 0 0 5px rgba(52,211,153,.3);flex:none}
-.pill b{font-size:11px;font-weight:800;color:#6fe0ae;letter-spacing:.02em;white-space:nowrap}
-.amber .pill{background:rgba(48,32,6,.9);border-color:#8a6316}.amber .pill i{background:#F5B94A;box-shadow:0 0 0 5px rgba(245,185,74,.3)}.amber .pill b{color:#F5B94A}.amber .pill span{color:#ffe3a8}
-.tutup .pill i{background:#7d8783;box-shadow:none}.tutup .pill b{color:#9aa59f}
+.lpill{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;max-width:calc(100% - 36px);background:rgba(7,14,11,.86);border:1.2px solid #255a45;border-radius:999px;padding:8px 18px 8px 14px;font-weight:600;font-size:17px}
+.lpill i{width:10px;height:10px;border-radius:50%;background:#34D399;box-shadow:0 0 0 5px rgba(52,211,153,.3);flex:none}
+.lpill b{font-size:11px;font-weight:800;color:#6fe0ae;letter-spacing:.02em;white-space:nowrap}
+.amber .lpill{background:rgba(48,32,6,.9);border-color:#8a6316}.amber .lpill i{background:#F5B94A;box-shadow:0 0 0 5px rgba(245,185,74,.3)}.amber .lpill b{color:#F5B94A}.amber .lpill span{color:#ffe3a8}
+.tutup .lpill i{background:#7d8783;box-shadow:none}.tutup .lpill b{color:#9aa59f}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
 .tiles div{background:#0c1713;border:1px solid #1c3328;border-radius:12px;padding:16px 18px}
 .tiles span{display:block;color:#86958e;font-size:15px}
 .tiles strong{display:block;font-size:24px;font-weight:800;margin-top:4px}
 .tutup .tiles div+div strong{color:#9aa59f}
-@media(max-width:700px){main{padding:16px 12px 28px}header img{width:36px;height:36px}.now{width:100%;justify-content:flex-end;font-size:13.5px}
+@media(max-width:700px){.phl{padding:16px 12px 28px}.phl-h img{width:36px;height:36px}.now{width:100%;justify-content:flex-end;font-size:13.5px}
  .info{font-size:14.5px;padding:12px 14px}.view{aspect-ratio:376/470}
- .pill{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:13.5px;padding:6px 13px 6px 11px;gap:9px}.pill b{font-size:10px}
+ .lpill{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:13.5px;padding:6px 13px 6px 11px;gap:9px}.lpill b{font-size:10px}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}.view img,.view iframe{transition:none}}
 </style>
 </head>
 <body>
-<main id="m">
-<header><img src="/emblem.jpg" alt=""><h1>AI Agent Phantom Gen 3 sedang bekerja</h1>
- <div class="now"><span id="jam">&nbsp;</span><span class="sep"></span><span class="live"><span class="dot"></span>LIVE</span></div></header>
+<div class="bar" aria-live="polite"><div class="bar-track">
+<p class="on">Sewa AI Agent Rp 200.000/bulan · broker MT5 pilihan Anda · <a href="https://t.me/PhantomGen3_bot?start=daftar">Daftar lewat bot</a></p>
+<p>Setiap trade tercatat terbuka · <a href="/audit">Lihat audit</a></p>
+<p>AI Agent jalan 24 jam di server kami · <a href="/panduan">Cara mulai</a></p>
+</div></div>
+<header class="top" id="top-hdr"><div class="wrap">
+<div class="top-row">
+<button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+<a class="brand" href="/"><img src="/emblem.jpg" alt="Logo Phantom Gen 3"><b>PHANTOM GEN 3</b></a>
+<div class="top-cta"><a class="admin hide-md" href="https://www.tiktok.com/@phantom.gen3" target="_blank" rel="noopener">TIKTOK</a><a class="admin hide-md" href="https://t.me/PhantomGen3_bot">TANYA CS</a><a class="btn-dark hide-sm" href="https://t.me/PhantomGen3_bot?start=daftar">MULAI SEWA</a>
+<a class="tg-ico show-sm" href="https://t.me/phantomgen3" aria-label="Channel Telegram @phantomgen3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A3B2A" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.8 10.9c-.9.4-.9 1.6.1 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.7-2.6 4.9 3.6c.6.4 1.4.1 1.6-.6l3-15.2c.2-.8-.6-1.4-1.3-1.1z"/><path d="M7.6 14.3l10.6-7.1-8 8.3"/></svg></a></div>
+</div>
+<nav class="menu" id="mnav" aria-label="Menu utama"><ul>
+<li><a href="/">BERANDA</a></li>
+<li class="dd"><div class="dd-h"><a href="/audit">HASIL LIVE</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Hasil live"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/audit">Audit live</a></li><li><a href="/audit#statistik">Statistik lengkap</a></li><li><a href="/audit#kurva">Kurva hasil</a></li><li><a href="/audit#riwayat">Riwayat trade</a></li><li><a href="/audit.json">Data mentah (audit.json)</a></li></ul></li>
+<li class="m-live"><a href="/live" class="on" aria-current="page" style="display:inline-flex;align-items:center;gap:7px"><i class="live-dot" aria-hidden="true"></i>LIVE</a></li>
+<li class="dd"><div class="dd-h"><a href="/#cara-kerja">TEKNOLOGI</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Teknologi"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/#cara-kerja">Zone Strike</a></li><li><a href="/#cara-kerja">Liquidity Raid</a></li><li><a href="/#cara-kerja">News Guard</a></li><li><a href="/#cara-kerja">AI Deep Reflection</a></li><li><a href="/#teknologi">Kenapa Phantom Gen 3 berbeda</a></li></ul></li>
+<li class="dd"><div class="dd-h"><a href="/panduan">PANDUAN SEWA</a><button class="dd-b" aria-expanded="false" aria-label="Sub menu Panduan sewa"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ul class="sub"><li><a href="/panduan#apa">Apa itu Phantom Gen 3</a></li><li><a href="/panduan#cara-kerja">Cara kerja</a></li><li><a href="/panduan#syarat">Syarat &amp; biaya</a></li><li><a href="/panduan#langkah">Mulai dalam 7 langkah</a></li><li><a href="/panduan#setelah">Setelah aktif</a></li><li><a href="/panduan#tanya">Pertanyaan umum</a></li></ul></li>
+<li><a href="/#harga">HARGA</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li class="show-sm m-cta"><a class="btn-dark" href="https://t.me/PhantomGen3_bot?start=daftar">MULAI SEWA</a></li>
+<li class="show-sm m-x"><a href="https://t.me/PhantomGen3_bot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>TANYA CS</a></li>
+<li class="show-sm m-x"><a href="https://t.me/phantomgen3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l16-7-4 17-4-6z" stroke-linejoin="round"/></svg>CHANNEL @PHANTOMGEN3</a></li>
+<li class="show-sm m-x"><a href="https://www.tiktok.com/@phantom.gen3" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TIKTOK @PHANTOM.GEN3</a></li>
+</ul></nav>
+</div></header>
+<section class="phl-sec"><div class="phl" id="m">
+<div class="phl-h"><img src="/emblem.jpg" alt=""><h1>AI Agent Phantom Gen 3 sedang bekerja</h1>
+ <div class="now"><span id="jam">&nbsp;</span><span class="sep"></span><span class="live"><span class="dot"></span>LIVE</span></div></div>
 <p class="info">Halaman ini menampilkan apa yang sedang dikerjakan AI Agent Phantom Gen 3 saat ini, langsung dari server trading XAUUSD. Setiap kru di kantor mewakili satu tugas AI Agent: memindai pasar, menimbang setup, mengawal posisi, dan menjaga dari berita besar. Saat pasar tutup, kantor sepi dan kru beristirahat. Zona, level harga, dan arah posisi tidak ditampilkan.</p>
-<div class="view" id="v"><img id="foto" alt="Kantor AI Agent Phantom Gen 3"><div class="pill" id="pill"><i></i><b id="chip">MEMINDAI</b><span id="status">Memindai pasar</span></div></div>
+<div class="view" id="v"><img id="foto" alt="Kantor AI Agent Phantom Gen 3"><div class="lpill" id="pill"><i></i><b id="chip">MEMINDAI</b><span id="status">Memindai pasar</span></div></div>
 <div class="tiles">
  <div><span id="l1">Bekerja sejak</span><strong id="n1">06:00 WIB</strong></div>
  <div><span>Setup ditimbang</span><strong id="n3">–</strong></div>
  <div><span>Trade selesai hari ini</span><strong id="n2">–</strong></div>
  <div><span>Posisi dikawal</span><strong id="n4">–</strong></div>
 </div>
-</main>
+</div></section>
+<footer class="foot"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:12px"><img src="/emblem.jpg" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover"><span style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#fff">PHANTOM GEN 3</span></div>
+<div class="links"><a href="https://t.me/phantomgen3">Channel @phantomgen3</a><a href="https://t.me/phantomgen3_Admin">Admin Phantom Gen 3</a><a href="https://www.tiktok.com/@phantom.gen3" target="_blank" rel="noopener">TikTok @phantom.gen3</a><a href="/audit">Audit live</a><a href="/panduan">Panduan sewa</a></div>
+</div>
+<p style="font-size:13px;line-height:1.6;color:#9FC4B4;max-width:940px">Peringatan risiko: trading CFD emas (XAUUSD) berisiko tinggi dan bisa menghabiskan sebagian atau seluruh modal. Hasil masa lalu maupun simulasi tidak menjamin hasil ke depan dan tidak ada jaminan profit. Penyewa menentukan sendiri risiko dan batas loss hariannya. Phantom Gen 3 adalah layanan sewa AI Agent perorangan, bukan perusahaan, manajer investasi, penasihat keuangan atau broker; isi situs ini bukan saran investasi, dan tidak berafiliasi dengan bot atau merek bernama mirip. Vantage adalah merek milik pemiliknya.</p>
+<p style="font-size:13px;color:#9FC4B4">© 2026 Phantom Gen 3</p>
+</div></footer>
+<a class="float" href="https://t.me/PhantomGen3_bot">Tanya CS</a>
+<script>
+(function(){
+  var bt=document.getElementById('burger'),nav=document.getElementById('mnav');
+  if(bt)bt.addEventListener('click',function(){var o=bt.getAttribute('aria-expanded')!=='true';bt.setAttribute('aria-expanded',String(o));bt.setAttribute('aria-label',o?'Tutup menu':'Buka menu');nav.classList.toggle('open',o);});
+  document.querySelectorAll('.dd-b').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var li=b.closest('.dd'),o=!li.classList.contains('open');
+    document.querySelectorAll('.dd.open').forEach(function(x){if(x!==li){x.classList.remove('open');x.querySelector('.dd-b').setAttribute('aria-expanded','false');}});
+    li.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));});});
+  nav&&nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(bt&&bt.getAttribute('aria-expanded')==='true')bt.click();});});
+  document.addEventListener('click',function(e){if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(function(x){if(window.innerWidth>900){x.classList.remove('open');x.querySelector('.dd-b').setAttribute('aria-expanded','false');}});});
+  var ps=document.querySelectorAll('.bar-track p'),i=0;
+  if(ps.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var cur=ps[i];cur.classList.remove('on');cur.classList.add('out');i=(i+1)%ps.length;var nx=ps[i];nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');setTimeout(function(){cur.classList.remove('out');},600);},4500);
+  if(!('IntersectionObserver' in window))return;
+  var sel='main section:not(.no-rv) .wrap>*:not(.grid):not(ol):not([data-norv]), main section .grid>*, main section ol>li, main section>h2, main section>p, main section>a, main section>div:not(.wrap)';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero-in')&&!e.closest('[data-norv]')&&!e.classList.contains('hero-img')&&e.tagName!=='svg';});
+  els.forEach(function(e){var p=e.parentElement,idx=[].indexOf.call(p.children,e);e.classList.add('rv');if(e.tagName==='IMG')e.classList.add('zoom');e.style.transitionDelay=Math.min(idx,6)*90+'ms';});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e);});
+  var cnt=document.querySelectorAll('[data-count]');
+  window.phantomCount=function(el,txt){var m=String(txt).match(/^([^\d−-]*)([−-]?)([\d.,]+)(.*)$/);if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;return;}
+    var neg=m[2],raw=m[3].replace(/,/g,''),dec=(raw.split('.')[1]||'').length,end=parseFloat(raw),t0=null;
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100),v=end*(1-Math.pow(1-k,3));el.textContent=m[1]+neg+v.toFixed(dec)+m[4];if(k<1)requestAnimationFrame(step);}
+    var ob=new IntersectionObserver(function(en){if(en[0].isIntersecting){ob.disconnect();requestAnimationFrame(step);}},{threshold:.3});ob.observe(el);};
+})();
+</script>
+<script src="/baru.js?v=1912a" defer></script>
+
 <script>
 {
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -95,5 +283,5 @@ tampil();data();setInterval(tampil,15e3);setInterval(data,6e4);
 if(gerak){fr.title='Kantor AI Agent 3D';fr.src='live/kantor.html?vw='+(hp?376:1152)+'&vh='+(hp?470:568)+'&pr='+Math.min(devicePixelRatio||1,hp?2:1.5)+(hp?'&hp=1':'')+'#'+state;fr.loading='lazy';v.appendChild(fr)}
 }
 </script>
-</body>
-</html>
+
+</body></html>
