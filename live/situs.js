@@ -13,13 +13,17 @@ const ST={
   cam:t({x:1.35,y:.5,z:-4.25,d:10,az:24,el:40},{x:.4,y:.55,z:-3.95,d:9.2,az:30,el:33})},
  kawal:{crew:[['profit','vault','jaga',1,{txt:t('Posisi dikawal, SL terpasang','Posisi dikawal,\nSL terpasang')}],['risk','v_profit','',1,{txt:'Risiko tetap kujaga',dx:HP?-30:-40}],['hunter','hunter','type',1],['analis','analis','type',1],['berita','berita','type',1],['ceo','ceo','ngopi',0],['renung','sofa1','ngopi',0]],
   face:[['risk','profit']],cam:t({x:3.3,y:.5,z:.8,d:8,az:30,el:44},{x:3.35,y:.5,z:.9,d:8.4,az:30,el:46})},
+ menimbang:{crew:[['hunter','hunter','type',1,{txt:t('Di zona, tunggu konfirmasi MSS','Di zona, tunggu\nkonfirmasi MSS')}],['ceo','v_hunter','',1,{txt:t('AI Agent menimbang setup','AI Agent\nmenimbang setup'),dx:HP?-20:-60}],['risk','risk','type',1],['analis','analis','type',1],['berita','berita','type',1],['profit','sofa1','ngopi',0],['renung','chat','ngopi',0]],
+  face:[['ceo','hunter']],cam:t({x:.6,y:.5,z:-3.75,d:8.2,az:26,el:38},{x:-.2,y:.5,z:-3.7,d:8.6,az:30,el:40})},
+ berita:{crew:[['berita','berita','type',1,{tag:'PERISAI BERITA',txt:t('Berita besar, entry ditahan','Berita besar,\nentry ditahan'),col:'#c98a17',bg:'#fff4dc',ink:'#3a2a08'}],['hunter','hunter','type',1],['risk','risk','type',1],['analis','analis','type',1],['ceo','ceo','ngopi',0],['profit','sofa1','ngopi',0],['renung','sofa2','ngopi',0]],
+  cam:t({x:1.35,y:.5,z:4.75,d:8,az:16,el:30},{x:1.35,y:.5,z:4.75,d:8.6,az:16,el:33})},
  tutup:{night:1,crew:[['renung','sofa1','ngopi',0],['risk','sofa2','ngopi',0,{txt:'Pasar tutup'}],['profit','sofa3','ngopi',0],['analis','chat','ngopi',0],['berita','bar','ngopi',0],['ceo','tv1','nonton',0],['hunter','ps1','main',0]],
   hide:['hunter','ceo'],cam:t({x:-3.2,y:.5,z:4.85,d:9.6,az:20,el:31},{x:-3.4,y:.5,z:4.9,d:10.4,az:20,el:34})}};
 let cam=ST.memindai.cam,cur='';
 function go(n,say){const st=ST[n]||ST.memindai;night(!!st.night);K.hide=st.hide||null;
  for(const s of Object.values(K.SPOT)){s.by=null;s.off=0}
  for(const c of Object.values(K.A)){c.say=null;c.path=null;c.next=null;c.work=false;c.face=null;c.until=1e9}
- for(const[k,id,act,work,b]of st.crew){K.place(k,id,act);const c=K.A[k];c.work=!!work;c.actT=1;if(b)c.say=Object.assign({until:1e9},b,say&&b.txt?{txt:say}:{})}
+ let first=true;for(const[k,id,act,work,b]of st.crew){K.place(k,id,act);const c=K.A[k];c.work=!!work;c.actT=1;if(b){c.say=Object.assign({until:1e9},b,say&&first?{txt:say}:{});first=false}}
  for(const[a,b]of st.face||[]){K.A[a].face=K.A[b];K.A[a].faceT=1e9}
  for(let i=0;i<110;i++)K.pose(1/30);cam=st.cam;cur=n}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.kantor&&(e.data.kantor!==cur||e.data.say))go(e.data.kantor,e.data.say)});
