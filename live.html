@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent Phantom Gen 3 sedang bekerja</title>
+<meta name="description" content="Kantor AI Agent Phantom Gen 3: lihat apa yang sedang dikerjakan AI Agent saat ini.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060908">
+<link rel="icon" href="/emblem.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#060a08;color:#eef4f1}
+body{font:16px/1.55 Figtree,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;padding:22px 24px 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #2f5a48}
+h1{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0;flex:1 1 auto}
+.now{display:flex;align-items:center;gap:12px;font-size:16px;color:#b4bdb9;white-space:nowrap}
+.live{display:flex;align-items:center;gap:8px;color:#f2f5f3;font-weight:700}
+.dot{width:11px;height:11px;border-radius:50%;background:#e0544e;box-shadow:0 0 0 5px rgba(224,84,78,.25);animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{box-shadow:0 0 0 2px rgba(224,84,78,.15)}}
+.sep{width:1.5px;height:20px;background:#2f4139}
+.info{margin:16px 0 12px;background:#0c1713;border:1px solid #1c3328;border-radius:12px;padding:14px 18px;color:#c9d6d0;font-size:16px}
+.view{position:relative;aspect-ratio:1152/568;border-radius:18px;overflow:hidden;border:1.5px solid #1f3b30;background:#07110d}
+.view img,.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;transition:opacity .9s ease}
+.view img{object-fit:cover}
+.view iframe{opacity:0}.view .pill{z-index:3}.view.siap iframe{opacity:1}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,10,8,.5),rgba(5,10,8,0) 18%,rgba(5,10,8,0) 85%,rgba(5,10,8,.45))}
+.pill{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;max-width:calc(100% - 36px);background:rgba(7,14,11,.86);border:1.2px solid #255a45;border-radius:999px;padding:8px 18px 8px 14px;font-weight:600;font-size:17px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#34D399;box-shadow:0 0 0 5px rgba(52,211,153,.3);flex:none}
+.pill b{font-size:11px;font-weight:800;color:#6fe0ae;letter-spacing:.02em;white-space:nowrap}
+.tutup .pill i{background:#7d8783;box-shadow:none}.tutup .pill b{color:#9aa59f}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.tiles div{background:#0c1713;border:1px solid #1c3328;border-radius:12px;padding:16px 18px}
+.tiles span{display:block;color:#86958e;font-size:15px}
+.tiles strong{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.tutup .tiles div+div strong{color:#9aa59f}
+@media(max-width:700px){main{padding:16px 12px 28px}header img{width:36px;height:36px}.now{width:100%;justify-content:flex-end;font-size:13.5px}
+ .info{font-size:14.5px;padding:12px 14px}.view{aspect-ratio:376/470}
+ .pill{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:13.5px;padding:6px 13px 6px 11px;gap:9px}.pill b{font-size:10px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.view img,.view iframe{transition:none}}
+</style>
+</head>
+<body>
+<main id="m">
+<header><img src="/emblem.jpg" alt=""><h1>AI Agent Phantom Gen 3 sedang bekerja</h1>
+ <div class="now"><span id="jam">&nbsp;</span><span class="sep"></span><span class="live"><span class="dot"></span>LIVE</span></div></header>
+<p class="info">Halaman ini menampilkan apa yang sedang dikerjakan AI Agent Phantom Gen 3 saat ini, langsung dari server trading XAUUSD. Setiap kru di kantor mewakili satu tugas AI Agent: memindai pasar, menimbang setup, mengawal posisi, dan menjaga dari berita besar. Saat pasar tutup, kantor sepi dan kru beristirahat. Zona, level harga, dan arah posisi tidak ditampilkan.</p>
+<div class="view" id="v"><img id="foto" alt="Kantor AI Agent Phantom Gen 3"><div class="pill" id="pill"><i></i><b id="chip">MEMINDAI</b><span id="status">Memindai pasar</span></div></div>
+<div class="tiles">
+ <div><span id="l1">Bekerja sejak</span><strong id="n1">06:00 WIB</strong></div>
+ <div><span>Trade selesai hari ini</span><strong id="n2">–</strong></div>
+ <div><span>Trade selesai pekan ini</span><strong id="n3">–</strong></div>
+ <div><span>Posisi dikawal</span><strong id="n4">–</strong></div>
+</div>
+</main>
+<script>
+{
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const LIBUR=['12-25','01-01'];  // pasar emas tutup sehari penuh (tanggal New York)
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const wib=ms=>new Date(ms+7*36e5);
+const fNY=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'});
+function ny(ms){const o={};for(const p of fNY.formatToParts(new Date(ms)))o[p.type]=p.value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(+o.hour)*60+(+o.minute),md:o.month+'-'+o.day}}
+// emas (XAUUSD): buka Minggu 18:00 New York, tutup Jumat 17:00, jeda harian 17:00-18:00 (= 05:00-06:00 WIB saat musim dingin)
+function tutup(ms){const n=ny(ms);if(LIBUR.includes(n.md)&&n.m<1080)return true;if(n.d===6)return true;if(n.d===0&&n.m<1080)return true;if(n.d===5&&n.m>=1020)return true;return n.m>=1020&&n.m<1080}
+function berubah(ms,arah){let t=ms-ms%6e4;const s=tutup(t);for(let i=0;i<6000;i++){t+=arah*6e4;if(tutup(t)!==s)return arah>0?t:t+6e4}return null}
+const jamW=ms=>{const w=wib(ms);return pad(w.getUTCHours())+':'+pad(w.getUTCMinutes())+' WIB'};
+const hariW=ms=>HARI[wib(ms).getUTCDay()];
+let A=null,state='',hp=matchMedia('(max-width:700px)').matches,siap=false;
+const v=$('v'),img=$('foto'),fr=document.createElement('iframe');
+const gerak=!matchMedia('(prefers-reduced-motion: reduce)').matches&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+function foto(s){const src='live/v_'+(hp?'hp_':'d_')+s+'.jpg';if(img.getAttribute('src')!==src)img.src=src}
+function kirim(s,say){if(siap)fr.contentWindow.postMessage({kantor:s,say},location.origin)}
+function hitung(now){if(!A||!Array.isArray(A.trades))return['–','–'];const w=wib(now),hariIni=berubah(now,-1),
+  sen=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()-((w.getUTCDay()+6)%7))-7*36e5;let a=0,b=0;
+ for(const t of A.trades){if(t.uji||!t.closed_time)continue;const c=Date.parse(t.closed_time);if(hariIni&&c>=hariIni)a++;if(c>=sen)b++}return[String(a),String(b)]}
+function tampil(){const now=Date.now(),w=wib(now);$('jam').textContent=HARI[w.getUTCDay()]+', '+w.getUTCDate()+' '+BLN[w.getUTCMonth()]+' '+w.getUTCFullYear()+' · '+jamW(now);
+ const tt=tutup(now),pos=A&&typeof A.open_positions==='number'?A.open_positions:null,s=tt?'tutup':pos>0?'kawal':'memindai';
+ let say='';if(tt){const b=berubah(now,1);say=b?'Pasar tutup, kembali '+(b-now>20*36e5?hariW(b)+' ':'')+jamW(b):'Pasar tutup';
+  $('chip').textContent='PASAR TUTUP';$('status').textContent='Kru AI Agent istirahat';$('l1').textContent='Pasar buka lagi';$('n1').textContent=b?(b-now>20*36e5?hariW(b)+' ':'')+jamW(b):'–'}
+ else{const a=berubah(now,-1);$('l1').textContent='Bekerja sejak';$('n1').textContent=a?jamW(a):'–';
+  if(s==='kawal'){$('chip').textContent='MENGAWAL POSISI';$('status').textContent='Posisi dikawal, SL terpasang'}else{$('chip').textContent='MEMINDAI';$('status').textContent='Memindai pasar, menunggu zona M15 berikutnya'}}
+ const[x,y]=hitung(now);$('n2').textContent=tt&&x==='–'?'0':x;$('n3').textContent=y;$('n4').textContent=pos==null?'–':String(pos);
+ document.body.classList.toggle('tutup',tt);if(s!==state||say!==window.__say){foto(s);state=s;window.__say=say;kirim(s,say)}}
+async function data(){try{const r=await fetch('audit.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(r.ok)A=await r.json()}catch(e){}tampil()}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.kantorReady){siap=true;kirim(state,window.__say);v.classList.add('siap')}});
+tampil();data();setInterval(tampil,15e3);setInterval(data,60e3);
+if(gerak){fr.title='Kantor AI Agent 3D';fr.src='live/kantor.html?vw='+(hp?376:1152)+'&vh='+(hp?470:568)+'&pr='+Math.min(devicePixelRatio||1,hp?2:1.5)+(hp?'&hp=1':'')+'#'+state;fr.loading='lazy';v.appendChild(fr)}
+}
+</script>
+</body>
+</html>
