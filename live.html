@@ -89,9 +89,9 @@ function tampil(){const now=Date.now(),w=wib(now);$('jam').textContent=HARI[w.ge
   const CH={kawal:'MENGAWAL POSISI',menimbang:'MENIMBANG SETUP',berita:'PERISAI BERITA',memindai:'MEMINDAI'},DF={kawal:'Posisi dikawal, SL terpasang',memindai:'Memindai pasar, menunggu zona M15 berikutnya'};$('chip').textContent=CH[s]||'MEMINDAI';$('status').textContent=fz?fz.status:DF[s]||DF.memindai;if(s==='kawal'&&fz)say=fz.status}
  const[x]=hitung(now);$('n2').textContent=x;$('n3').textContent=fz?String(fz.setup):tt?'0':'–';document.body.classList.toggle('amber',s==='berita');$('n4').textContent=pos==null?'–':String(pos);
  document.body.classList.toggle('tutup',tt);if(s!==state||say!==window.__say){foto(s);state=s;window.__say=say;kirim(s,say)}}
-async function data(){try{const q=await fetch('https://raw.githubusercontent.com/bayuadji5661-web/phantom/live-state/situs_live.json?t='+Date.now(),{cache:'no-store'});if(q.ok)F=await q.json()}catch(e){}try{const r=await fetch('audit.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(r.ok)A=await r.json()}catch(e){}tampil()}
+async function data(){try{let q=null;try{q=await fetch('https://raw.githubusercontent.com/bayuadji5661-web/phantom/live-state/situs_live.json?m='+Math.floor(Date.now()/6e4))}catch(e){}if(!q||!q.ok)q=await fetch('https://api.github.com/repos/bayuadji5661-web/phantom/contents/situs_live.json?ref=live-state',{headers:{Accept:'application/vnd.github.raw+json'}});if(q.ok)F=await q.json()}catch(e){}try{const r=await fetch('audit.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(r.ok)A=await r.json()}catch(e){}tampil()}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.kantorReady){siap=true;kirim(state,window.__say);v.classList.add('siap')}});
-tampil();data();setInterval(tampil,15e3);setInterval(data,45e3);
+tampil();data();setInterval(tampil,15e3);setInterval(data,6e4);
 if(gerak){fr.title='Kantor AI Agent 3D';fr.src='live/kantor.html?vw='+(hp?376:1152)+'&vh='+(hp?470:568)+'&pr='+Math.min(devicePixelRatio||1,hp?2:1.5)+(hp?'&hp=1':'')+'#'+state;fr.loading='lazy';v.appendChild(fr)}
 }
 </script>
