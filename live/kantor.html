@@ -81473,7 +81473,7 @@ function top(){const g=gT,w=1080;g.setTransform(tp,0,0,tp,0,0);g.clearRect(0,0,w
   stages.forEach(([s,ok],i)=>{const x=[256,480,704,900][i];g.beginPath();g.arc(x+7,y,6,0,7);if(ok){g.fillStyle='#4fc79a';g.fill()}else{g.strokeStyle='#68736e';g.lineWidth=2;g.stroke()}T(s,x+24,y+8,`400 24px ${UI}`,ok?'#dfe6e2':'#7d8783')})};
  const shut=F&&!D.market_open?'Pasar tutup':null;
  row(566,'Zone Strike',[['Area',!!s.zone],['Sapuan',!!(s.zone&&s.sweep)],['MSS',false],['Entry',false]],shut);
- const z2=!!(D&&D.raid&&D.raid.zs2===true),busy=PL.length&&!PL.some(z=>z.strategy==='Liquidity Raid');kotak(F&&D.hari_ini);row(609,'Liquidity Raid',[['Jam aktif',!!rd.active],['Sapuan',!!rd.sweep],['MSS',false],['Entry',false]],shut||(!F||!D.raid?'Menyambung':z2?'OFF':D.raid.enabled===false?'JEDA':busy?'Menunggu posisi selesai':rd.active?null:`Di luar jam, mulai lagi ${rd.next||'--.--'} WIB`))}
+ const z2=!!(D&&D.raid&&D.raid.zs2===true),busy=PL.length&&!PL.some(z=>z.strategy==='Liquidity Raid');kotak(F&&D.hari_ini);row(609,'Liquidity Raid',[['Jam aktif',!!rd.active],['Sapuan',!!rd.sweep],['MSS',false],['Entry',false]],shut||(!F||!D.raid?'Menyambung':z2?'Strategi kedua':D.raid.enabled===false?'Strategi kedua':busy?'Menunggu posisi selesai':rd.active?null:`Di luar jam, mulai lagi ${rd.next||'--.--'} WIB`))}
 const title=n=>n.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()).replace(/\bAi\b/,'AI');
 function labels(){const g=gL,FS=K.fs||21;g.setTransform(tp,0,0,tp,0,0);g.clearRect(0,0,VW,VH);const L=[];
  for(const k in A){const c=A[k];if(K.hide&&K.hide.includes(k))continue;const q=v(0,.62,0).applyMatrix4(c.m.head.matrixWorld).project(cam3);if(Math.abs(q.x)>.97||q.y>.95||q.y<-.97||q.z>1)continue;L.push({c,x:(q.x+1)*VW/2,y:(1-q.y)*VH/2,z:q.z})}L.sort((a,b)=>b.z-a.z);
